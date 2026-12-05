@@ -83,7 +83,7 @@ export function Contact() {
                             <span className="block font-mono text-[10px] tracking-[0.16em] text-muted-foreground uppercase">
                               {detail.label}
                             </span>
-                            <span className="block truncate text-sm font-medium">
+                            <span className="block break-words text-sm font-medium">
                               {detail.value}
                             </span>
                           </span>

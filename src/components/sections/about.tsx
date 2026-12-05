@@ -100,10 +100,15 @@ export function About() {
                           <TabsTrigger
                             key={group.id}
                             value={group.id}
-                            className="flex-none gap-1.5 px-2.5 text-[12px] sm:px-3"
+                            className="flex-none gap-1.5 px-2 text-[11px] sm:px-3 sm:text-[12px]"
                           >
-                            <Icon className="size-3.5" />
-                            {group.label}
+                            <Icon className="size-3.5 shrink-0" />
+                            <span className="sm:hidden">
+                              {group.label.split(" ")[0]}
+                            </span>
+                            <span className="hidden sm:inline">
+                              {group.label}
+                            </span>
                           </TabsTrigger>
                         )
                       })}

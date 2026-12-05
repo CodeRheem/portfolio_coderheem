@@ -80,7 +80,7 @@ export function SiteHeader() {
               <span className="text-sm font-medium tracking-tight">
                 {profile.brand}
               </span>
-              <span className="mt-1 font-mono text-[10px] tracking-[0.16em] text-muted-foreground uppercase">
+              <span className="mt-1 hidden font-mono text-[10px] tracking-[0.16em] text-muted-foreground uppercase sm:block">
                 {profile.role}
               </span>
             </span>

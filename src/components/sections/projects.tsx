@@ -16,6 +16,8 @@ function ProjectPreview({
   project: Project
   featured: boolean
 }) {
+  const image = project.image
+  const title = project.title
   return (
     <div className="border-b border-border/40 bg-background/60">
       <div className="flex items-center gap-1.5 border-b border-border/40 px-4 py-2.5">
@@ -35,20 +37,24 @@ function ProjectPreview({
           featured ? "aspect-[16/9]" : "aspect-[16/10]"
         )}
       >
-        {project.image ? (
-          <Image
-            src={project.image}
-            alt={`${project.title} website preview`}
-            fill
-            sizes="(max-width: 640px) 100vw, 384px"
-            className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-          />
+        {image ? (
+          <>
+            <Image
+              src={image}
+              alt={`${title} website preview`}
+              fill
+              sizes="(max-width: 640px) 100vw, 384px"
+              className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 dark:from-black/30" />
+            <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-black/5 dark:ring-white/10" />
+          </>
         ) : (
           <div className="absolute inset-0 bg-gradient-to-br from-foreground/10 via-foreground/5 to-transparent">
             <div className="absolute inset-0 bg-grid opacity-40" />
             <div className="relative flex h-full flex-col items-center justify-center gap-2.5">
               <span className="grid size-12 place-items-center rounded-xl border border-border/60 bg-background/80 font-display text-2xl italic">
-                {project.title.charAt(0)}
+                {title.charAt(0)}
               </span>
               <span className="font-mono text-[10px] tracking-[0.2em] text-muted-foreground uppercase">
                 In development
@@ -69,7 +75,7 @@ function ProjectCard({
   featured?: boolean
 }) {
   return (
-    <article className="group card-bezel relative h-full transition-colors duration-300 hover:border-foreground/40">
+    <article className="group card-bezel relative h-full transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-foreground/40 hover:shadow-[0_20px_44px_-28px_rgba(0,0,0,0.45)]">
       {project.href.startsWith("http") ? (
         <a
           href={project.href}

@@ -30,21 +30,23 @@ export function Hero() {
       <div className="mx-auto w-full max-w-3xl px-4 sm:px-6">
         <Reveal>
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-3.5">
-              <Avatar className="size-12 ring-1 ring-border/70">
+            <div className="flex min-w-0 items-center gap-3.5">
+              <Avatar className="size-12 shrink-0 ring-1 ring-border/70">
                 <AvatarFallback className="bg-foreground font-display text-base italic text-background">
                   {profile.initials}
                 </AvatarFallback>
               </Avatar>
-              <div className="flex flex-col">
+              <div className="flex min-w-0 flex-col">
                 <h1 className="text-base leading-snug font-medium tracking-tight">
                   {profile.name}
                 </h1>
-                <p className="flex items-center gap-1.5 text-sm leading-snug text-muted-foreground">
+                <p className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-sm leading-snug text-muted-foreground">
                   {profile.role}
                   <span className="text-border">·</span>
-                  <MapPin className="size-3" />
-                  {profile.location}
+                  <span className="inline-flex items-center gap-1.5">
+                    <MapPin className="size-3 shrink-0" />
+                    {profile.location}
+                  </span>
                 </p>
               </div>
             </div>
