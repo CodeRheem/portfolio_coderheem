@@ -166,11 +166,11 @@ export function Projects() {
               href="#contact"
               className={cn(
                 buttonVariants({ variant: "outline", size: "lg" }),
-                "h-9 gap-2 rounded-full border-border/70 px-4 text-[13px]"
+                "h-10 gap-2 rounded-full border-border/70 px-5 text-sm"
               )}
             >
               Start a project
-              <ArrowUpRight data-icon="inline-end" />
+              <ArrowUpRight />
             </a>
           </Reveal>
         </div>

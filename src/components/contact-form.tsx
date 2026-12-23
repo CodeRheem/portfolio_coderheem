@@ -120,7 +120,7 @@ export function ContactForm() {
         type="submit"
         size="lg"
         disabled={pending}
-        className="h-10 w-full rounded-full"
+        className="h-10 w-full rounded-full px-5"
       >
         {pending ? (
           <CircleNotch className="animate-spin" />

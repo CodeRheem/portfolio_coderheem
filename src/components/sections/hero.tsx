@@ -251,11 +251,11 @@ export function Hero() {
               href="#work"
               className={cn(
                 buttonVariants({ size: "lg" }),
-                "h-11 gap-2 rounded-full px-6 text-sm shadow-[0_14px_30px_-16px_rgba(29,42,31,0.7)]"
+                "h-10 gap-2 rounded-full px-5 text-sm shadow-[0_14px_30px_-16px_rgba(29,42,31,0.7)]"
               )}
             >
               View selected work
-              <ArrowUpRight data-icon="inline-end" />
+              <ArrowUpRight />
             </a>
           </Magnetic>
           <Magnetic strength={0.18}>
@@ -264,10 +264,10 @@ export function Hero() {
               href="#contact"
               className={cn(
                 buttonVariants({ variant: "outline", size: "lg" }),
-                "h-11 gap-2 rounded-full border-border bg-card/70 px-6 text-sm"
+                "h-10 gap-2 rounded-full border-border bg-card/70 px-5 text-sm"
               )}
             >
-              <EnvelopeSimple data-icon="inline-start" className="text-primary" />
+              <EnvelopeSimple className="text-primary" />
               Get in touch
             </a>
           </Magnetic>
