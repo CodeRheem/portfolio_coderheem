@@ -96,7 +96,7 @@ function ProjectCard({
               </p>
               <h3
                 className={cn(
-                  "mt-1.5 font-medium tracking-tight",
+                  "mt-1.5 font-heading font-medium tracking-tight",
                   featured ? "text-xl" : "text-lg"
                 )}
               >
@@ -144,7 +144,7 @@ function ProjectCard({
 
 export function Projects() {
   return (
-    <section id="work" className="relative py-16 sm:py-20">
+    <section id="work" className="relative py-14 sm:py-16">
       <div className="mx-auto w-full max-w-3xl px-4 sm:px-6">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <Reveal>
@@ -153,12 +153,12 @@ export function Projects() {
               title={
                 <>
                   Projects with{" "}
-                  <span className="font-display text-gradient italic">
+                  <span className="font-display text-primary italic">
                     purpose
                   </span>
                 </>
               }
-              description="A few products I've designed and built — full walkthroughs on request."
+              description="Two products shipped end to end — walkthroughs on request."
             />
           </Reveal>
           <Reveal delay={100}>
@@ -166,10 +166,10 @@ export function Projects() {
               href="#contact"
               className={cn(
                 buttonVariants({ variant: "outline", size: "lg" }),
-                "h-9 gap-2 rounded-full px-4 text-[13px]"
+                "h-9 gap-2 rounded-full border-border/70 px-4 text-[13px]"
               )}
             >
-              Have a project in mind
+              Start a project
               <ArrowUpRight data-icon="inline-end" />
             </a>
           </Reveal>
@@ -186,3 +186,5 @@ export function Projects() {
     </section>
   )
 }
+
+

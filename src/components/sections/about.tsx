@@ -13,19 +13,19 @@ const skillIcons: Record<SkillIcon, typeof Code2> = {
 
 const facts = [
   { icon: MapPin, text: `Based in ${profile.location}` },
-  { icon: Briefcase, text: "Open to internships & collaborations" },
+  { icon: Briefcase, text: "Open to new roles & collaborations" },
   { icon: Sparkles, text: "Focused on frontend, fintech & product" },
 ]
 
 export function About() {
   return (
-    <section id="about" className="relative py-16 sm:py-20">
+    <section id="about" className="relative py-14 sm:py-16">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 bg-dots opacity-[0.25] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-dots opacity-[0.22] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]"
       />
       <div className="mx-auto w-full max-w-3xl px-4 sm:px-6">
-        <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
+        <div className="grid gap-9 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
           <Reveal>
             <div>
               <SectionHeading
@@ -33,38 +33,28 @@ export function About() {
                 title={
                   <>
                     Developer by craft,{" "}
-                    <span className="font-display text-gradient italic">
+                    <span className="font-display text-primary italic">
                       designer
                     </span>{" "}
                     by instinct.
                   </>
                 }
-                description={profile.description}
+                description="I turn product ideas into polished interfaces — from first wireframe to production."
               />
 
-              <ul className="mt-7 space-y-3">
+              <ul className="mt-6 space-y-2.5">
                 {facts.map((fact) => (
                   <li
                     key={fact.text}
                     className="flex items-center gap-3 text-sm text-muted-foreground"
                   >
-                    <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-border/70 bg-background/60 text-brand">
+                    <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-border/70 bg-background/60 text-primary">
                       <fact.icon className="size-4" />
                     </span>
                     {fact.text}
                   </li>
                 ))}
               </ul>
-
-              <div className="mt-8 border-l-2 border-brand/30 pl-4">
-                <p className="font-display text-lg italic text-muted-foreground">
-                  &ldquo;The details are not the details. They make the
-                  design.&rdquo;
-                </p>
-                <span className="mt-1 block font-mono text-[10px] tracking-[0.2em] text-muted-foreground/70 uppercase">
-                  — Charles Eames
-                </span>
-              </div>
             </div>
           </Reveal>
 
@@ -73,13 +63,13 @@ export function About() {
               <div className="overflow-hidden rounded-xl border border-border/40 bg-card">
                 <div className="flex items-center gap-3 border-b border-border/40 px-5 py-3.5">
                   <span className="relative flex size-2">
-                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-brand opacity-75" />
-                    <span className="relative inline-flex size-2 rounded-full bg-brand" />
+                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-60" />
+                    <span className="relative inline-flex size-2 rounded-full bg-primary" />
                   </span>
                   <p className="text-[13px]">
-                    <span className="font-medium">Currently working on</span>{" "}
+                    <span className="font-medium">Currently building at</span>{" "}
                     <span className="text-muted-foreground">
-                      Tap Inc &amp; Fixerr
+                      Tap Inc &amp; Tech and Hi
                     </span>
                   </p>
                 </div>
@@ -140,9 +130,8 @@ export function About() {
                 </div>
 
                 <div className="flex items-center gap-2 border-t border-border/40 bg-muted/30 px-5 py-3 text-xs text-muted-foreground">
-                  <Sparkles className="size-4 text-brand" />
-                  Studying CS at OAU · exploring fintech, AI tools &amp; design
-                  engineering.
+                  <Sparkles className="size-4 shrink-0 text-primary" />
+                  CS at OAU · fintech &amp; design engineering.
                 </div>
               </div>
             </div>

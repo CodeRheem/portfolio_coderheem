@@ -33,51 +33,48 @@ const details = [
 
 export function Contact() {
   return (
-    <section id="contact" className="relative py-16 sm:py-20">
+    <section id="contact" className="relative py-14 sm:py-16">
       <div className="mx-auto w-full max-w-3xl px-4 sm:px-6">
         <Reveal>
           <div className="card-bezel">
-            <div className="relative overflow-hidden rounded-xl border border-border/40 bg-card p-6 sm:p-10">
+            <div className="relative overflow-hidden rounded-xl border border-border/40 bg-card p-6 sm:p-9">
               <div aria-hidden className="pointer-events-none absolute inset-0">
                 <div className="absolute inset-0 bg-grid opacity-20 [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_70%)]" />
-                <div className="absolute -top-24 -right-20 size-72 rounded-full bg-brand/10 blur-3xl" />
-                <div className="absolute -bottom-24 -left-20 size-64 rounded-full bg-brand-2/10 blur-3xl" />
-                <div className="absolute top-1/2 left-1/3 size-40 rounded-full bg-spice/10 blur-3xl" />
+                <div className="absolute -top-24 -right-20 size-72 rounded-full bg-secondary/50 blur-3xl" />
+                <div className="absolute -bottom-24 -left-20 size-64 rounded-full bg-primary/10 blur-3xl" />
               </div>
 
-              <div className="relative grid gap-10 lg:grid-cols-[1fr_0.95fr] lg:gap-12">
-                <div>
+              <div className="relative grid grid-cols-1 gap-9 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-8">
+                <div className="min-w-0">
                   <div className="flex items-center gap-2 font-mono text-[11px] tracking-[0.2em] text-muted-foreground uppercase">
-                    <span className="size-1.5 rounded-full bg-brand" />
+                    <span className="size-1.5 rounded-full bg-primary" />
                     Contact
                   </div>
-                  <h2 className="mt-3 text-balance text-2xl font-medium leading-tight tracking-tight sm:text-3xl">
+                  <h2 className="font-heading mt-3 text-balance text-2xl leading-tight font-medium tracking-tight sm:text-3xl">
                     Have an idea?{" "}
-                    <span className="font-display text-gradient italic">
+                    <span className="font-display text-primary italic">
                       Let&apos;s make it real.
                     </span>
                   </h2>
                   <p className="mt-4 max-w-sm text-pretty text-sm leading-relaxed text-muted-foreground">
-                    I&apos;m open to conversations about frontend, fintech, and
-                    interesting products. Tell me what you&apos;re building and
-                    let&apos;s figure out how I can help — no pressure, no
-                    jargon.
+                    Open to frontend, fintech, and product conversations. Tell me
+                    what you&apos;re building.
                   </p>
 
                   <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-border/70 bg-background/60 px-3 py-1.5 text-xs font-medium text-muted-foreground">
-                    <span className="relative flex size-2">
-                      <span className="absolute inline-flex size-full animate-ping rounded-full bg-brand opacity-75" />
-                      <span className="relative inline-flex size-2 rounded-full bg-brand" />
+                    <span className="relative flex size-1.5">
+                      <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-60" />
+                      <span className="relative inline-flex size-1.5 rounded-full bg-primary" />
                     </span>
                     {profile.availability}
                   </div>
 
-                  <div className="mt-7 space-y-3">
+                  <div className="mt-6 space-y-2.5">
                     {details.map((detail) => {
                       const content = (
                         <>
-                          <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-border/70 bg-background/70 text-brand">
-                            <detail.icon className="size-4" />
+                          <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-border/70 bg-background/70 text-primary">
+                            <detail.icon className="size-3.5" />
                           </span>
                           <span className="min-w-0">
                             <span className="block font-mono text-[10px] tracking-[0.16em] text-muted-foreground uppercase">
@@ -88,7 +85,7 @@ export function Contact() {
                             </span>
                           </span>
                           {detail.href ? (
-                            <ArrowUpRight className="ml-auto size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand" />
+                            <ArrowUpRight className="ml-auto size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary" />
                           ) : null}
                         </>
                       )
@@ -109,7 +106,7 @@ export function Contact() {
                     })}
                   </div>
 
-                  <div className="mt-7 flex items-center gap-2">
+                  <div className="mt-6 flex items-center gap-2">
                     {socials.map((social) => (
                       <a
                         key={social.label}
@@ -119,7 +116,7 @@ export function Contact() {
                         aria-label={social.label}
                         className={cn(
                           buttonVariants({ variant: "outline", size: "icon" }),
-                          "size-9 rounded-full text-muted-foreground hover:text-foreground"
+                          "size-9 rounded-full border-border/70 text-muted-foreground hover:border-foreground/40 hover:text-foreground"
                         )}
                       >
                         <BrandIcon name={social.icon} />
@@ -128,7 +125,7 @@ export function Contact() {
                   </div>
                 </div>
 
-                <div className="rounded-xl border border-border/50 bg-background/70 p-5">
+                <div className="min-w-0 rounded-xl border border-border/50 bg-background/70 p-5">
                   <div className="mb-4">
                     <h3 className="text-sm font-medium">
                       Start a conversation

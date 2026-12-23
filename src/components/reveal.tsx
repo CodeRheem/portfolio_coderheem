@@ -1,47 +1,60 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef } from "react"
 import type { ReactNode } from "react"
+import gsap from "gsap"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { cn } from "@/lib/utils"
 
 type RevealProps = {
   children: ReactNode
   className?: string
   delay?: number
+  y?: number
 }
 
-export function Reveal({ children, className, delay = 0 }: RevealProps) {
+export function Reveal({ children, className, delay = 0, y = 26 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null)
-  const [visible, setVisible] = useState(false)
 
   useEffect(() => {
     const element = ref.current
     if (!element) return
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true)
-          observer.disconnect()
-        }
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -60px 0px" }
-    )
+    gsap.registerPlugin(ScrollTrigger)
 
-    observer.observe(element)
-    return () => observer.disconnect()
-  }, [])
+    const media = gsap.matchMedia()
+
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      const tween = gsap.fromTo(
+        element,
+        { y, autoAlpha: 0, filter: "blur(6px)" },
+        {
+          y: 0,
+          autoAlpha: 1,
+          filter: "blur(0px)",
+          duration: 0.85,
+          delay: delay / 1000,
+          ease: "power3.out",
+          clearProps: "transform,opacity,visibility,filter",
+          scrollTrigger: {
+            trigger: element,
+            start: "top 90%",
+            once: true,
+          },
+        }
+      )
+
+      return () => {
+        tween.scrollTrigger?.kill()
+        tween.kill()
+      }
+    })
+
+    return () => media.revert()
+  }, [delay, y])
 
   return (
-    <div
-      ref={ref}
-      style={{ transitionDelay: `${delay}ms` }}
-      className={cn(
-        "transition-all duration-700 ease-out will-change-transform motion-reduce:transition-none",
-        visible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0",
-        className
-      )}
-    >
+    <div ref={ref} className={cn(className)}>
       {children}
     </div>
   )

@@ -1,164 +1,319 @@
+"use client"
+
+import Image from "next/image"
+import { useEffect, useRef } from "react"
+import type { ReactNode } from "react"
 import { ArrowUpRight, Mail, MapPin } from "lucide-react"
+import gsap from "gsap"
 import { profile, socials, stats } from "@/data/portfolio"
 import { BrandIcon } from "@/components/brand/brand-icons"
-import { Reveal } from "@/components/reveal"
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { Magnetic } from "@/components/magnetic"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
-function HeroBackground() {
+function AnimatedWord({
+  children,
+  className,
+}: {
+  children: ReactNode
+  className?: string
+}) {
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-      <div className="absolute inset-0 bg-grid opacity-30 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" />
-      <div className="absolute -top-40 left-1/2 h-[26rem] w-[40rem] -translate-x-1/2 animate-aurora rounded-full bg-brand/15 blur-3xl" />
-      <div className="absolute top-24 -right-16 size-64 rounded-full bg-brand-2/10 blur-3xl" />
-      <div className="absolute -bottom-10 -left-16 size-56 rounded-full bg-spice/10 blur-3xl" />
-    </div>
+    <span className="-mb-2 inline-block overflow-hidden pb-2 align-bottom">
+      <span data-hero-word className={cn("inline-block", className)}>
+        {children}
+      </span>
+    </span>
+  )
+}
+
+function Words({ text, className }: { text: string; className?: string }) {
+  return (
+    <>
+      {text.split(" ").map((word, index) => (
+        <span key={`${word}-${index}`}>
+          {index > 0 ? " " : null}
+          <AnimatedWord className={className}>{word}</AnimatedWord>
+        </span>
+      ))}
+    </>
+  )
+}
+
+function Headline() {
+  const [first, second, third] = profile.headline
+  const words = third.split(" ")
+  const accent = words[words.length - 1]
+  const lead = words.slice(0, -1).join(" ")
+
+  return (
+    <h1 className="font-heading mx-auto max-w-3xl text-balance text-center text-[2.65rem] leading-[1.02] font-medium tracking-[-0.04em] sm:text-6xl lg:text-[4.15rem]">
+      <span className="block">
+        <Words text={first} />
+      </span>
+      <span className="block">
+        <Words text={second} />
+      </span>
+      <span className="block">
+        {lead ? (
+          <>
+            <Words text={lead} />{" "}
+          </>
+        ) : null}
+        <span className="relative inline-block">
+          <AnimatedWord className="font-display font-normal tracking-[-0.01em] text-primary italic">
+            {accent}
+          </AnimatedWord>
+          <svg
+            aria-hidden
+            viewBox="0 0 200 12"
+            preserveAspectRatio="none"
+            className="pointer-events-none absolute -bottom-1 left-0 h-2.5 w-full overflow-visible text-primary sm:-bottom-2 sm:h-3"
+          >
+            <path
+              d="M2 8.5C36 3.5 78 2.5 116 5.2c26 1.8 54 2.6 82 0.8"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.6"
+              strokeLinecap="round"
+              opacity="0.75"
+            />
+          </svg>
+        </span>
+      </span>
+    </h1>
   )
 }
 
 export function Hero() {
-  const [first, second, third] = profile.headline
+  const sectionRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const root = sectionRef.current
+    if (!root) return
+
+    const media = gsap.matchMedia()
+
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      const context = gsap.context(() => {
+        const timeline = gsap.timeline({ defaults: { ease: "power3.out" } })
+
+        timeline
+          .fromTo(
+            "[data-hero-meta]",
+            { y: 16, autoAlpha: 0 },
+            {
+              y: 0,
+              autoAlpha: 1,
+              duration: 0.6,
+              clearProps: "transform,opacity,visibility",
+            }
+          )
+          .fromTo(
+            "[data-hero-word]",
+            { yPercent: 118, autoAlpha: 0 },
+            {
+              yPercent: 0,
+              autoAlpha: 1,
+              duration: 0.9,
+              stagger: 0.045,
+              ease: "expo.out",
+              clearProps: "transform,opacity,visibility",
+            },
+            "-=0.3"
+          )
+          .fromTo(
+            "[data-hero-visual]",
+            { autoAlpha: 0, scale: 0.8 },
+            {
+              autoAlpha: 1,
+              scale: 1,
+              duration: 0.75,
+              ease: "back.out(1.6)",
+              clearProps: "transform,opacity,visibility",
+            },
+            "-=0.55"
+          )
+          .fromTo(
+            "[data-hero-copy]",
+            { y: 18, autoAlpha: 0 },
+            {
+              y: 0,
+              autoAlpha: 1,
+              duration: 0.65,
+              clearProps: "transform,opacity,visibility",
+            },
+            "-=0.6"
+          )
+          .fromTo(
+            "[data-hero-action]",
+            { y: 14, autoAlpha: 0 },
+            {
+              y: 0,
+              autoAlpha: 1,
+              duration: 0.55,
+              stagger: 0.07,
+              clearProps: "transform,opacity,visibility",
+            },
+            "-=0.45"
+          )
+          .fromTo(
+            "[data-hero-stats] > *",
+            { y: 16, autoAlpha: 0 },
+            {
+              y: 0,
+              autoAlpha: 1,
+              duration: 0.55,
+              stagger: 0.06,
+              clearProps: "transform,opacity,visibility",
+            },
+            "-=0.35"
+          )
+      }, root)
+
+      return () => context.revert()
+    })
+
+    return () => media.revert()
+  }, [])
 
   return (
     <section
       id="home"
-      className="relative overflow-hidden pt-32 pb-16 sm:pt-40 sm:pb-20"
+      ref={sectionRef}
+      className="relative overflow-hidden pt-28 pb-14 sm:pt-36 sm:pb-16"
     >
-      <HeroBackground />
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute inset-0 bg-grid opacity-80 [mask-image:radial-gradient(ellipse_75%_60%_at_50%_0%,black,transparent)]" />
+        <div className="absolute inset-x-0 top-0 h-[30rem] bg-[radial-gradient(ellipse_at_top,color-mix(in_oklch,var(--secondary)_40%,transparent),transparent_65%)]" />
+      </div>
 
-      <div className="mx-auto w-full max-w-3xl px-4 sm:px-6">
-        <Reveal>
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex min-w-0 items-center gap-3.5">
-              <Avatar className="size-12 shrink-0 ring-1 ring-border/70">
-                <AvatarFallback className="bg-foreground font-display text-base italic text-background">
-                  {profile.initials}
-                </AvatarFallback>
-              </Avatar>
-              <div className="flex min-w-0 flex-col">
-                <h1 className="text-base leading-snug font-medium tracking-tight">
-                  {profile.name}
-                </h1>
-                <p className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-sm leading-snug text-muted-foreground">
-                  {profile.role}
-                  <span className="text-border">·</span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <MapPin className="size-3 shrink-0" />
-                    {profile.location}
-                  </span>
-                </p>
-              </div>
+      <div className="mx-auto w-full max-w-5xl px-4 sm:px-6">
+        <div
+          data-hero-meta
+          className="flex flex-col items-center gap-4"
+        >
+          <div className="relative lg:hidden">
+            <Image
+              src={profile.avatar}
+              alt={profile.name}
+              width={80}
+              height={80}
+              className="size-20 -rotate-3 rounded-2xl border-2 border-card bg-card object-cover shadow-[0_12px_28px_-14px_rgba(29,42,31,0.45)]"
+            />
+          </div>
+          <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card/80 px-3.5 py-1.5 text-xs font-medium text-muted-foreground shadow-sm backdrop-blur">
+            <span className="relative flex size-1.5">
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-50" />
+              <span className="relative inline-flex size-1.5 rounded-full bg-primary" />
+            </span>
+            {profile.availability}
+          </span>
+        </div>
+
+        <div className="relative mt-7">
+          <div
+            data-hero-visual
+            className="pointer-events-none absolute top-0 -left-3 hidden w-20 -rotate-6 lg:block xl:-left-8 xl:w-24"
+          >
+            <div className="overflow-hidden rounded-[1.6rem] border-[3px] border-card bg-card shadow-[0_16px_34px_-14px_rgba(29,42,31,0.45)]">
+              <Image
+                src={profile.avatar}
+                alt=""
+                width={96}
+                height={96}
+                className="aspect-square w-full object-cover"
+              />
             </div>
+          </div>
 
-            <span className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-background/60 px-3 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur">
-              <span className="relative flex size-1.5">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-brand opacity-75" />
-                <span className="relative inline-flex size-1.5 rounded-full bg-brand" />
-              </span>
-              {profile.availability}
+          <div className="pointer-events-none absolute top-4 -right-2 hidden rotate-3 lg:block xl:-right-8">
+            <span className="font-heading inline-flex items-center gap-1.5 rounded-2xl rounded-bl-md border border-primary/15 bg-secondary px-3.5 py-2 text-xs font-semibold text-secondary-foreground shadow-[0_12px_26px_-14px_rgba(29,42,31,0.4)]">
+              <MapPin className="size-3.5" />
+              {profile.location}
             </span>
           </div>
-        </Reveal>
 
-        <Reveal delay={80}>
-          <h2 className="mt-10 text-balance text-3xl leading-[1.12] font-medium tracking-tight sm:text-4xl lg:text-[2.85rem]">
-            {first} {second}{" "}
-            <span className="font-display text-gradient italic">{third}</span>
-          </h2>
-        </Reveal>
+          <Headline />
+        </div>
 
-        <Reveal delay={140}>
-          <div className="mt-6 max-w-2xl space-y-4 text-pretty text-[15px] leading-relaxed text-muted-foreground sm:text-base">
-            <p>{profile.description}</p>
-            <p>
-              I build products, not just features — sitting close enough to the
-              user to know what matters, and technical enough to ship it myself.
-            </p>
-          </div>
-        </Reveal>
+        <p
+          data-hero-copy
+          className="mx-auto mt-6 max-w-xl text-pretty text-center text-[15px] leading-relaxed text-muted-foreground sm:text-base"
+        >
+          {profile.description}
+        </p>
 
-        <Reveal delay={200}>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <Magnetic>
             <a
+              data-hero-action
               href="#work"
               className={cn(
                 buttonVariants({ size: "lg" }),
-                "h-10 gap-2 rounded-full px-5 text-sm"
+                "h-11 gap-2 rounded-full px-6 text-sm shadow-[0_14px_30px_-16px_rgba(29,42,31,0.7)]"
               )}
             >
               View selected work
               <ArrowUpRight data-icon="inline-end" />
             </a>
+          </Magnetic>
+          <Magnetic strength={0.18}>
             <a
+              data-hero-action
               href="#contact"
               className={cn(
                 buttonVariants({ variant: "outline", size: "lg" }),
-                "h-10 gap-2 rounded-full px-5 text-sm"
+                "h-11 gap-2 rounded-full border-border bg-card/70 px-6 text-sm"
               )}
             >
-              <Mail data-icon="inline-start" />
+              <Mail data-icon="inline-start" className="text-primary" />
               Get in touch
             </a>
-          </div>
-        </Reveal>
+          </Magnetic>
+        </div>
 
-        <Reveal delay={260}>
-          <div className="mt-9 flex items-center gap-4">
-            <nav aria-label="Social links" className="flex items-center gap-2">
-              {socials.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={social.label}
-                  className={cn(
-                    buttonVariants({ variant: "outline", size: "icon" }),
-                    "size-9 rounded-full text-muted-foreground transition-colors hover:text-foreground"
-                  )}
-                >
-                  <BrandIcon name={social.icon} />
-                </a>
-              ))}
-            </nav>
-            <svg
-              aria-hidden
-              className="h-px w-full overflow-visible text-muted-foreground opacity-60 max-sm:hidden"
+        <nav
+          data-hero-action
+          aria-label="Social links"
+          className="mt-7 flex items-center justify-center gap-2"
+        >
+          {socials.map((social) => (
+            <a
+              key={social.label}
+              href={social.href}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={social.label}
+              className={cn(
+                buttonVariants({ variant: "outline", size: "icon" }),
+                "size-9 rounded-full border-border bg-card/70 text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
+              )}
             >
-              <line
-                x1="0"
-                y1="0"
-                x2="100%"
-                y2="0"
-                stroke="currentColor"
-                strokeWidth="1"
-                strokeDasharray="6 4"
-                strokeOpacity="0.35"
-              />
-            </svg>
-          </div>
-        </Reveal>
+              <BrandIcon name={social.icon} />
+            </a>
+          ))}
+        </nav>
 
-        <Reveal delay={320}>
-          <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border/60 bg-border/50 sm:grid-cols-4">
-            {stats.map((stat) => (
-              <div key={stat.label} className="bg-background/70 px-4 py-4">
-                <dt className="sr-only">{stat.label}</dt>
-                <dd className="font-mono text-xl font-medium tracking-tight">
-                  {stat.value}
-                </dd>
-                <p className="mt-0.5 text-[11px] text-muted-foreground">
-                  {stat.label}
-                </p>
-              </div>
-            ))}
-          </dl>
-        </Reveal>
-
-        <p className="mt-8 font-mono text-[11px] tracking-wide text-muted-foreground">
-          {profile.location} — working worldwide
-        </p>
+        <dl
+          data-hero-stats
+          className="mx-auto mt-12 grid max-w-xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border/70"
+        >
+          {stats.map((stat) => (
+            <div
+              key={stat.label}
+              className="bg-card/80 px-4 py-3.5 text-center backdrop-blur transition-colors hover:bg-card"
+            >
+              <dt className="sr-only">{stat.label}</dt>
+              <dd className="font-heading text-xl font-medium tracking-tight">
+                {stat.value}
+              </dd>
+              <p className="mt-0.5 text-[11px] text-muted-foreground">
+                {stat.label}
+              </p>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   )

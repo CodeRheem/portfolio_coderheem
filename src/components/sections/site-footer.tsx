@@ -1,3 +1,4 @@
+import Image from "next/image"
 import { ArrowUpRight, Heart } from "lucide-react"
 import { profile, socials } from "@/data/portfolio"
 import { BrandIcon } from "@/components/brand/brand-icons"
@@ -6,12 +7,11 @@ import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 const links = [
-  { label: "Work", href: "#work" },
-  { label: "About", href: "#about" },
+  { label: "Case Study", href: "#work" },
   { label: "Experience", href: "#experience" },
-  { label: "Education", href: "#education" },
-  { label: "Football", href: "#interests" },
+  { label: "About Me", href: "#about" },
   { label: "Contact", href: "#contact" },
+  { label: "Resume", href: profile.resumeUrl, external: true },
 ]
 
 const currentYear = new Date().getFullYear()
@@ -23,10 +23,16 @@ export function SiteFooter() {
         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
           <div className="max-w-xs">
             <a href="#home" className="flex items-center gap-2.5">
-              <span className="grid size-7 place-items-center rounded-md border border-border/70 bg-secondary font-display text-sm italic">
-                A
+              <span className="relative size-9 overflow-hidden rounded-full bg-secondary ring-2 ring-secondary">
+                <Image
+                  src={profile.avatar}
+                  alt=""
+                  fill
+                  sizes="36px"
+                  className="object-cover"
+                />
               </span>
-              <span className="text-sm font-medium tracking-tight">
+              <span className="text-sm font-semibold tracking-tight">
                 {profile.brand}
               </span>
             </a>
@@ -41,6 +47,8 @@ export function SiteFooter() {
               <a
                 key={link.href}
                 href={link.href}
+                target={link.external ? "_blank" : undefined}
+                rel={link.external ? "noopener noreferrer" : undefined}
                 className="text-sm text-muted-foreground transition-colors hover:text-foreground"
               >
                 {link.label}
@@ -88,8 +96,8 @@ export function SiteFooter() {
             © {currentYear} {profile.name}
           </p>
           <p className="flex items-center gap-1.5">
-            Built with Next.js, Tailwind &amp; shadcn/ui
-            <Heart className="size-3.5 fill-foreground text-foreground" />
+            Built with Next.js, Tailwind CSS &amp; GSAP
+            <Heart className="size-3.5 fill-primary text-primary" />
           </p>
           <p className="flex items-center gap-3">
             <span>

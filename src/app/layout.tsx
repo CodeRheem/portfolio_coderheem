@@ -1,8 +1,9 @@
 import type { Metadata } from "next"
-import { Inter, Geist_Mono, Instrument_Serif } from "next/font/google"
+import { Inter, Geist_Mono, Instrument_Serif, Space_Grotesk } from "next/font/google"
 import "./globals.css"
 import { profile, socials } from "@/data/portfolio"
 import { ThemeProvider } from "@/components/theme-provider"
+import { ScrollProgress } from "@/components/scroll-progress"
 import { Toaster } from "@/components/ui/sonner"
 import { TooltipProvider } from "@/components/ui/tooltip"
 
@@ -23,6 +24,12 @@ const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",
   style: "italic",
+  display: "swap",
+})
+
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
+  subsets: ["latin"],
   display: "swap",
 })
 
@@ -90,7 +97,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${geistMono.variable} ${instrumentSerif.variable} h-full antialiased`}
+      className={`${inter.variable} ${geistMono.variable} ${instrumentSerif.variable} ${spaceGrotesk.variable} h-full antialiased`}
     >
       <body className="relative flex min-h-full flex-col">
         <a
@@ -99,9 +106,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
+        <ScrollProgress />
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
+          defaultTheme="light"
+          storageKey="coderheem-theme"
           enableSystem={false}
           disableTransitionOnChange
         >
