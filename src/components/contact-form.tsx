@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import type { FormEvent } from "react"
-import { Loader2, Send } from "lucide-react"
+import { CircleNotch, PaperPlaneTilt } from "@phosphor-icons/react/dist/ssr"
 import { toast } from "sonner"
 import { profile } from "@/data/portfolio"
 import { Button } from "@/components/ui/button"
@@ -122,19 +122,13 @@ export function ContactForm() {
         disabled={pending}
         className="h-10 w-full rounded-full"
       >
-        {pending ? <Loader2 className="animate-spin" /> : <Send />}
+        {pending ? (
+          <CircleNotch className="animate-spin" />
+        ) : (
+          <PaperPlaneTilt />
+        )}
         {pending ? "Sending..." : "Send message"}
       </Button>
-
-      <p className="text-center text-xs text-muted-foreground">
-        Prefer email? Reach me at{" "}
-        <a
-          href={`mailto:${profile.email}`}
-          className="font-medium text-brand hover:underline"
-        >
-          {profile.email}
-        </a>
-      </p>
     </form>
   )
 }

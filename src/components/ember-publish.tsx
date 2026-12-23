@@ -1,12 +1,15 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { ArrowUp, Check, Loader2 } from "lucide-react"
+import {
+  ArrowUp,
+  Check,
+  CircleNotch,
+} from "@phosphor-icons/react/dist/ssr"
 import { cn } from "@/lib/utils"
 
 type Phase = "idle" | "publishing" | "live"
 
-const EMBER = "#ff7a18"
 const SPARK_COUNT = 12
 
 type EmberPublishProps = {
@@ -55,8 +58,8 @@ export function EmberPublish({
         `height:${size}px`,
         `margin:${-size / 2}px 0 0 ${-size / 2}px`,
         "border-radius:9999px",
-        `background:${EMBER}`,
-        "box-shadow:0 0 10px 2px rgba(255,122,24,0.85)",
+        "background:var(--brand)",
+        "box-shadow:0 0 10px 2px color-mix(in oklch, var(--brand) 80%, transparent)",
         "pointer-events:none",
         "will-change:transform,opacity",
       ].join(";")
@@ -131,7 +134,7 @@ export function EmberPublish({
             : `${label} (opens in a new tab)`
       }
       className={cn(
-        "group/ember relative inline-flex h-16 shrink-0 cursor-pointer touch-manipulation items-stretch justify-center rounded-full p-[1.5px] align-middle outline-none select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff9a4d] active:scale-[0.98]",
+        "group/ember relative inline-flex h-10 shrink-0 cursor-pointer touch-manipulation items-stretch justify-center rounded-full p-[1.5px] align-middle outline-none select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.98]",
         className
       )}
     >
@@ -139,36 +142,36 @@ export function EmberPublish({
         aria-hidden
         className="ember-ring pointer-events-none absolute inset-0 rounded-full"
       />
-      <span className="relative flex h-full items-center justify-between gap-3 overflow-visible rounded-full bg-[#0b0a0a] pr-2 pl-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]">
+      <span className="relative flex h-full items-center justify-between gap-2 overflow-visible rounded-full bg-primary pr-1.5 pl-4 text-primary-foreground shadow-sm">
         <span
           aria-hidden
           className="pointer-events-none absolute inset-0 overflow-hidden rounded-full"
         >
-          <span className="absolute inset-0 bg-[#ff7a18] [clip-path:inset(0_100%_0_0)] transition-[clip-path] duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] group-focus-visible/ember:[clip-path:inset(0_0_0_0)] group-hover/ember:[clip-path:inset(0_0_0_0)]" />
+          <span className="absolute inset-0 bg-secondary [clip-path:inset(0_100%_0_0)] transition-[clip-path] duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] group-focus-visible/ember:[clip-path:inset(0_0_0_0)] group-hover/ember:[clip-path:inset(0_0_0_0)]" />
         </span>
 
-        <span className="relative z-10 text-[15px] leading-none font-medium tracking-tight text-white transition-colors duration-300 group-focus-visible/ember:text-[#0b0a0a] group-hover/ember:text-[#0b0a0a]">
+        <span className="relative z-10 text-sm leading-none font-medium tracking-tight text-primary-foreground transition-colors duration-300 group-focus-visible/ember:text-secondary-foreground group-hover/ember:text-secondary-foreground">
           {text}
         </span>
 
-        <span className="relative z-10 grid size-12 shrink-0 place-items-center rounded-full bg-[#ff7a18] text-[#0b0a0a] transition-colors duration-300 group-focus-visible/ember:bg-[#0b0a0a] group-focus-visible/ember:text-[#ff7a18] group-hover/ember:bg-[#0b0a0a] group-hover/ember:text-[#ff7a18]">
+        <span className="relative z-10 grid size-7 shrink-0 place-items-center rounded-full bg-secondary text-secondary-foreground transition-colors duration-300 group-focus-visible/ember:bg-primary group-focus-visible/ember:text-primary-foreground group-hover/ember:bg-primary group-hover/ember:text-primary-foreground">
           {phase === "idle" ? (
-            <span className="relative block size-5 overflow-hidden">
+            <span className="relative block size-4 overflow-hidden">
               <ArrowUp
-                strokeWidth={2.4}
-                className="absolute inset-0 size-5 transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] group-hover/ember:-translate-y-[190%]"
+                weight="bold"
+                className="absolute inset-0 size-4 transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] group-hover/ember:-translate-y-[190%]"
               />
               <ArrowUp
-                strokeWidth={2.4}
-                className="absolute inset-0 size-5 translate-y-[190%] transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] group-hover/ember:translate-y-0"
+                weight="bold"
+                className="absolute inset-0 size-4 translate-y-[190%] transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] group-hover/ember:translate-y-0"
               />
             </span>
           ) : phase === "publishing" ? (
-            <Loader2 className="size-5 animate-spin" strokeWidth={2.4} />
+            <CircleNotch weight="bold" className="size-4 animate-spin" />
           ) : (
             <Check
-              strokeWidth={2.6}
-              className="size-5 motion-safe:animate-[ember-pop_0.4s_cubic-bezier(0.34,1.56,0.64,1)]"
+              weight="bold"
+              className="size-4 motion-safe:animate-[ember-pop_0.4s_cubic-bezier(0.34,1.56,0.64,1)]"
             />
           )}
 

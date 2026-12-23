@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react"
+import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr"
 import { experience } from "@/data/portfolio"
 import { Reveal } from "@/components/reveal"
 import { SectionHeading } from "@/components/section-heading"
@@ -8,8 +8,8 @@ import { cn } from "@/lib/utils"
 
 export function Experience() {
   return (
-    <section id="experience" className="relative py-14 sm:py-16">
-      <div className="mx-auto w-full max-w-3xl px-4 sm:px-6">
+    <section id="experience" className="relative py-16 sm:py-20">
+      <div className="mx-auto w-full max-w-4xl px-4 sm:px-6">
         <div className="grid gap-9 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
           <Reveal>
             <div className="lg:sticky lg:top-24">

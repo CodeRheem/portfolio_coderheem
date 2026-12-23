@@ -1,4 +1,10 @@
-import { ArrowUpRight, Clock, Mail, MapPin, Phone } from "lucide-react"
+import {
+  ArrowUpRight,
+  Clock,
+  EnvelopeSimple,
+  MapPin,
+  Phone,
+} from "@phosphor-icons/react/dist/ssr"
 import { profile, socials } from "@/data/portfolio"
 import { BrandIcon } from "@/components/brand/brand-icons"
 import { ContactForm } from "@/components/contact-form"
@@ -8,7 +14,7 @@ import { cn } from "@/lib/utils"
 
 const details = [
   {
-    icon: Mail,
+    icon: EnvelopeSimple,
     label: "Email",
     value: profile.email,
     href: `mailto:${profile.email}`,
@@ -33,11 +39,11 @@ const details = [
 
 export function Contact() {
   return (
-    <section id="contact" className="relative py-14 sm:py-16">
-      <div className="mx-auto w-full max-w-3xl px-4 sm:px-6">
+    <section id="contact" className="relative py-16 sm:py-20">
+      <div className="mx-auto w-full max-w-4xl px-4 sm:px-6">
         <Reveal>
           <div className="card-bezel">
-            <div className="relative overflow-hidden rounded-xl border border-border/40 bg-card p-6 sm:p-9">
+            <div className="relative overflow-hidden rounded-xl border border-border/40 bg-card p-6 sm:p-8">
               <div aria-hidden className="pointer-events-none absolute inset-0">
                 <div className="absolute inset-0 bg-grid opacity-20 [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_70%)]" />
                 <div className="absolute -top-24 -right-20 size-72 rounded-full bg-secondary/50 blur-3xl" />
@@ -125,9 +131,9 @@ export function Contact() {
                   </div>
                 </div>
 
-                <div className="min-w-0 rounded-xl border border-border/50 bg-background/70 p-5">
+                <div className="min-w-0 rounded-xl border border-border/50 bg-background/70 p-5 sm:p-6">
                   <div className="mb-4">
-                    <h3 className="text-sm font-medium">
+                    <h3 className="font-heading text-sm font-medium">
                       Start a conversation
                     </h3>
                     <p className="mt-1 text-xs text-muted-foreground">

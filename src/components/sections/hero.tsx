@@ -3,7 +3,7 @@
 import Image from "next/image"
 import { useEffect, useRef } from "react"
 import type { ReactNode } from "react"
-import { ArrowUpRight, Mail, MapPin } from "lucide-react"
+import { ArrowUpRight, EnvelopeSimple, MapPin } from "@phosphor-icons/react/dist/ssr"
 import gsap from "gsap"
 import { profile, socials, stats } from "@/data/portfolio"
 import { BrandIcon } from "@/components/brand/brand-icons"
@@ -181,14 +181,14 @@ export function Hero() {
     <section
       id="home"
       ref={sectionRef}
-      className="relative overflow-hidden pt-28 pb-14 sm:pt-36 sm:pb-16"
+      className="relative overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-20"
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-grid opacity-80 [mask-image:radial-gradient(ellipse_75%_60%_at_50%_0%,black,transparent)]" />
         <div className="absolute inset-x-0 top-0 h-[30rem] bg-[radial-gradient(ellipse_at_top,color-mix(in_oklch,var(--secondary)_40%,transparent),transparent_65%)]" />
       </div>
 
-      <div className="mx-auto w-full max-w-5xl px-4 sm:px-6">
+      <div className="mx-auto w-full max-w-4xl px-4 sm:px-6">
         <div
           data-hero-meta
           className="flex flex-col items-center gap-4"
@@ -267,7 +267,7 @@ export function Hero() {
                 "h-11 gap-2 rounded-full border-border bg-card/70 px-6 text-sm"
               )}
             >
-              <Mail data-icon="inline-start" className="text-primary" />
+              <EnvelopeSimple data-icon="inline-start" className="text-primary" />
               Get in touch
             </a>
           </Magnetic>

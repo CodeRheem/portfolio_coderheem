@@ -1,30 +1,37 @@
-import { Briefcase, Code2, MapPin, Server, Sparkles, Wrench } from "lucide-react"
+import {
+  Briefcase,
+  Code,
+  Database,
+  MapPin,
+  Sparkle,
+  Wrench,
+} from "@phosphor-icons/react/dist/ssr"
 import { profile, skillGroups, type SkillIcon } from "@/data/portfolio"
 import { Reveal } from "@/components/reveal"
 import { SectionHeading } from "@/components/section-heading"
 import { Badge } from "@/components/ui/badge"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
-const skillIcons: Record<SkillIcon, typeof Code2> = {
-  code: Code2,
-  server: Server,
+const skillIcons: Record<SkillIcon, typeof Code> = {
+  code: Code,
+  server: Database,
   wrench: Wrench,
 }
 
 const facts = [
   { icon: MapPin, text: `Based in ${profile.location}` },
   { icon: Briefcase, text: "Open to new roles & collaborations" },
-  { icon: Sparkles, text: "Focused on frontend, fintech & product" },
+  { icon: Sparkle, text: "Focused on frontend, fintech & product" },
 ]
 
 export function About() {
   return (
-    <section id="about" className="relative py-14 sm:py-16">
+    <section id="about" className="relative py-16 sm:py-20">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10 bg-dots opacity-[0.22] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]"
       />
-      <div className="mx-auto w-full max-w-3xl px-4 sm:px-6">
+      <div className="mx-auto w-full max-w-4xl px-4 sm:px-6">
         <div className="grid gap-9 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
           <Reveal>
             <div>
@@ -61,7 +68,7 @@ export function About() {
           <Reveal delay={120}>
             <div className="card-bezel">
               <div className="overflow-hidden rounded-xl border border-border/40 bg-card">
-                <div className="flex items-center gap-3 border-b border-border/40 px-5 py-3.5">
+                <div className="flex items-center gap-3 border-b border-border/40 px-5 py-3.5 sm:px-6">
                   <span className="relative flex size-2">
                     <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-60" />
                     <span className="relative inline-flex size-2 rounded-full bg-primary" />
@@ -74,7 +81,7 @@ export function About() {
                   </p>
                 </div>
 
-                <div className="p-5">
+                <div className="p-5 sm:p-6">
                   <p className="font-mono text-[10px] tracking-[0.2em] text-muted-foreground uppercase">
                     Toolbox
                   </p>
@@ -129,8 +136,8 @@ export function About() {
                   </Tabs>
                 </div>
 
-                <div className="flex items-center gap-2 border-t border-border/40 bg-muted/30 px-5 py-3 text-xs text-muted-foreground">
-                  <Sparkles className="size-4 shrink-0 text-primary" />
+                <div className="flex items-center gap-2 border-t border-border/40 bg-muted/30 px-5 py-3 text-xs text-muted-foreground sm:px-6">
+                  <Sparkle className="size-4 shrink-0 text-primary" />
                   CS at OAU · fintech &amp; design engineering.
                 </div>
               </div>

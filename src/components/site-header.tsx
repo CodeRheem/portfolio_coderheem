@@ -5,10 +5,10 @@ import Image from "next/image"
 import {
   ArrowUpRight,
   Briefcase,
-  LayoutGrid,
-  Menu,
+  List,
+  SquaresFour,
   User,
-} from "lucide-react"
+} from "@phosphor-icons/react/dist/ssr"
 import { profile, socials } from "@/data/portfolio"
 import { BrandIcon } from "@/components/brand/brand-icons"
 import { EmberPublish } from "@/components/ember-publish"
@@ -26,7 +26,7 @@ import { Separator } from "@/components/ui/separator"
 import { cn } from "@/lib/utils"
 
 const nav = [
-  { id: "work", label: "Case Study", href: "#work", icon: LayoutGrid },
+  { id: "work", label: "Case Study", href: "#work", icon: SquaresFour },
   { id: "experience", label: "Experience", href: "#experience", icon: Briefcase },
   { id: "about", label: "About Me", href: "#about", icon: User },
 ]
@@ -74,7 +74,7 @@ export function SiteHeader() {
   const active = useActiveSection()
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:pt-4">
+    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-3 sm:px-6 sm:pt-4">
       <div className="mx-auto flex w-full max-w-4xl items-center justify-between gap-2 rounded-full border border-border/80 bg-card/85 p-1.5 pl-2 shadow-[0_12px_34px_-18px_rgba(29,42,31,0.45)] backdrop-blur-xl">
         <a
           href="#home"
@@ -90,7 +90,7 @@ export function SiteHeader() {
             />
           </span>
           <span className="flex flex-col leading-none">
-            <span className="text-sm font-semibold tracking-tight">
+            <span className="font-heading text-sm font-semibold tracking-tight">
               {profile.brand}
             </span>
             <span className="mt-1 hidden font-mono text-[9px] tracking-[0.14em] whitespace-nowrap text-muted-foreground uppercase xl:block">
@@ -133,7 +133,7 @@ export function SiteHeader() {
                 "size-9 rounded-full md:hidden"
               )}
             >
-              <Menu />
+              <List />
             </SheetTrigger>
             <SheetContent
               side="right"

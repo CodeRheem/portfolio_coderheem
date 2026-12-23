@@ -164,14 +164,14 @@
   background: conic-gradient(
     from var(--ember-angle),
     transparent 0deg,
-    rgba(255, 122, 24, 0.9) 44deg,
-    #ffd2a6 70deg,
-    #ff7a18 96deg,
+    color-mix(in oklch, var(--brand) 85%, transparent) 44deg,
+    var(--brand-2) 70deg,
+    var(--brand) 96deg,
     transparent 150deg,
     transparent 360deg
   );
   animation: ember-spin 2.8s linear infinite;
-  box-shadow: 0 0 18px -4px rgba(255, 122, 24, 0.55);
+  box-shadow: 0 0 18px -4px color-mix(in oklch, var(--brand) 45%, transparent);
 }
 
 @utility bg-grid {
@@ -231,7 +231,15 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background font-sans text-foreground;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading;
   }
   html {
     @apply font-sans;

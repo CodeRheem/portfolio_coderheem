@@ -1,5 +1,5 @@
 import Image from "next/image"
-import { ArrowUpRight, Clock } from "lucide-react"
+import { ArrowUpRight, Clock } from "@phosphor-icons/react/dist/ssr"
 import { projects } from "@/data/portfolio"
 import { Reveal } from "@/components/reveal"
 import { SectionHeading } from "@/components/section-heading"
@@ -88,7 +88,7 @@ function ProjectCard({
       <div className="flex h-full flex-col overflow-hidden rounded-xl border border-border/40 bg-card">
         <ProjectPreview project={project} featured={featured} />
 
-        <div className={cn("flex flex-1 flex-col p-5", featured && "sm:p-6")}>
+        <div className="flex flex-1 flex-col p-5 sm:p-6">
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="font-mono text-[10px] tracking-[0.16em] text-muted-foreground uppercase">
@@ -144,8 +144,8 @@ function ProjectCard({
 
 export function Projects() {
   return (
-    <section id="work" className="relative py-14 sm:py-16">
-      <div className="mx-auto w-full max-w-3xl px-4 sm:px-6">
+    <section id="work" className="relative py-16 sm:py-20">
+      <div className="mx-auto w-full max-w-4xl px-4 sm:px-6">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <Reveal>
             <SectionHeading
