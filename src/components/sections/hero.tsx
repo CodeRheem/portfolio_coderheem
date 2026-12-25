@@ -47,7 +47,7 @@ function Headline() {
   const lead = words.slice(0, -1).join(" ")
 
   return (
-    <h1 className="font-heading mx-auto max-w-3xl text-balance text-center text-[2.65rem] leading-[1.02] font-medium tracking-[-0.04em] sm:text-6xl lg:text-[4.15rem]">
+    <h1 className="font-heading mx-auto max-w-4xl text-balance text-center text-[2.65rem] leading-[0.98] font-semibold tracking-[-0.045em] sm:text-[3.7rem] lg:text-[4.2rem]">
       <span className="block">
         <Words text={first} />
       </span>
@@ -181,11 +181,12 @@ export function Hero() {
     <section
       id="home"
       ref={sectionRef}
-      className="relative overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-20"
+      className="relative overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-24"
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-grid opacity-80 [mask-image:radial-gradient(ellipse_75%_60%_at_50%_0%,black,transparent)]" />
-        <div className="absolute inset-x-0 top-0 h-[30rem] bg-[radial-gradient(ellipse_at_top,color-mix(in_oklch,var(--secondary)_40%,transparent),transparent_65%)]" />
+        <div className="absolute inset-0 bg-grid opacity-70 [mask-image:radial-gradient(ellipse_72%_58%_at_50%_0%,black,transparent)]" />
+        <div className="absolute inset-x-0 top-0 h-[32rem] bg-[radial-gradient(ellipse_at_top,color-mix(in_oklch,var(--secondary)_48%,transparent),transparent_66%)]" />
+        <div className="absolute top-1/3 -left-24 size-72 rounded-full bg-[radial-gradient(circle,color-mix(in_oklch,var(--primary)_12%,transparent),transparent_70%)]" />
       </div>
 
       <div className="mx-auto w-full max-w-4xl px-4 sm:px-6">
@@ -202,7 +203,7 @@ export function Hero() {
               className="size-20 -rotate-3 rounded-2xl border-2 border-card bg-card object-cover shadow-[0_12px_28px_-14px_rgba(29,42,31,0.45)]"
             />
           </div>
-          <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card/80 px-3.5 py-1.5 text-xs font-medium text-muted-foreground shadow-sm backdrop-blur">
+          <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-card/80 px-3.5 py-1.5 font-mono text-[10px] font-medium tracking-[0.16em] text-foreground/80 uppercase shadow-[0_8px_22px_-18px_rgba(18,34,24,0.6)] backdrop-blur">
             <span className="relative flex size-1.5">
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-50" />
               <span className="relative inline-flex size-1.5 rounded-full bg-primary" />
@@ -216,7 +217,7 @@ export function Hero() {
             data-hero-visual
             className="pointer-events-none absolute top-0 -left-3 hidden w-20 -rotate-6 lg:block xl:-left-8 xl:w-24"
           >
-            <div className="overflow-hidden rounded-[1.6rem] border-[3px] border-card bg-card shadow-[0_16px_34px_-14px_rgba(29,42,31,0.45)]">
+            <div className="overflow-hidden rounded-[1.6rem] border-[3px] border-card bg-card shadow-[0_20px_40px_-16px_rgba(18,34,24,0.5)]">
               <Image
                 src={profile.avatar}
                 alt=""
@@ -227,9 +228,9 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="pointer-events-none absolute top-4 -right-2 hidden rotate-3 lg:block xl:-right-8">
-            <span className="font-heading inline-flex items-center gap-1.5 rounded-2xl rounded-bl-md border border-primary/15 bg-secondary px-3.5 py-2 text-xs font-semibold text-secondary-foreground shadow-[0_12px_26px_-14px_rgba(29,42,31,0.4)]">
-              <MapPin className="size-3.5" />
+          <div className="pointer-events-none absolute top-3 -right-2 hidden rotate-3 lg:block xl:-right-8">
+            <span className="font-heading inline-flex items-center gap-1.5 rounded-2xl rounded-bl-md border border-primary/15 bg-secondary px-3.5 py-2 text-[13px] font-semibold tracking-[-0.01em] text-secondary-foreground shadow-[0_16px_30px_-16px_rgba(18,34,24,0.5)]">
+              <MapPin weight="duotone" className="size-4 text-primary" />
               {profile.location}
             </span>
           </div>
@@ -244,30 +245,27 @@ export function Hero() {
           {profile.description}
         </p>
 
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
           <Magnetic>
             <a
               data-hero-action
               href="#work"
-              className={cn(
-                buttonVariants({ size: "lg" }),
-                "h-10 gap-2 rounded-full px-5 text-sm shadow-[0_14px_30px_-16px_rgba(29,42,31,0.7)]"
-              )}
+              className={buttonVariants({ size: "lg" })}
             >
               View selected work
-              <ArrowUpRight />
+              <ArrowUpRight
+                weight="bold"
+                className="transition-transform duration-300 group-hover/button:translate-x-0.5 group-hover/button:-translate-y-0.5"
+              />
             </a>
           </Magnetic>
           <Magnetic strength={0.18}>
             <a
               data-hero-action
               href="#contact"
-              className={cn(
-                buttonVariants({ variant: "outline", size: "lg" }),
-                "h-10 gap-2 rounded-full border-border bg-card/70 px-5 text-sm"
-              )}
+              className={buttonVariants({ variant: "outline", size: "lg" })}
             >
-              <EnvelopeSimple className="text-primary" />
+              <EnvelopeSimple weight="duotone" className="text-primary" />
               Get in touch
             </a>
           </Magnetic>
@@ -276,7 +274,7 @@ export function Hero() {
         <nav
           data-hero-action
           aria-label="Social links"
-          className="mt-7 flex items-center justify-center gap-2"
+          className="mt-8 flex items-center justify-center gap-2"
         >
           {socials.map((social) => (
             <a
@@ -287,7 +285,7 @@ export function Hero() {
               aria-label={social.label}
               className={cn(
                 buttonVariants({ variant: "outline", size: "icon" }),
-                "size-9 rounded-full border-border bg-card/70 text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
+                "text-muted-foreground hover:border-primary/40 hover:text-primary"
               )}
             >
               <BrandIcon name={social.icon} />
@@ -297,20 +295,19 @@ export function Hero() {
 
         <dl
           data-hero-stats
-          className="mx-auto mt-12 grid max-w-xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border/70"
+          className="mx-auto mt-14 grid max-w-xl grid-cols-2 divide-x divide-border/70 overflow-hidden rounded-2xl border border-border/80 bg-card/70 shadow-[0_18px_40px_-32px_rgba(18,34,24,0.55)] backdrop-blur"
         >
           {stats.map((stat) => (
             <div
               key={stat.label}
-              className="bg-card/80 px-4 py-3.5 text-center backdrop-blur transition-colors hover:bg-card"
+              className="flex flex-col-reverse items-center gap-1 px-4 py-4 text-center transition-colors hover:bg-card"
             >
-              <dt className="sr-only">{stat.label}</dt>
-              <dd className="font-heading text-xl font-medium tracking-tight">
+              <dt className="font-mono text-[10px] font-medium tracking-[0.16em] text-muted-foreground uppercase">
+                {stat.label}
+              </dt>
+              <dd className="font-heading text-2xl font-semibold tracking-[-0.03em] tabular-nums">
                 {stat.value}
               </dd>
-              <p className="mt-0.5 text-[11px] text-muted-foreground">
-                {stat.label}
-              </p>
             </div>
           ))}
         </dl>

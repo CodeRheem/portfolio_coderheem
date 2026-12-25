@@ -1,5 +1,10 @@
 import type { Metadata } from "next"
-import { Inter, Geist_Mono, Instrument_Serif, Space_Grotesk } from "next/font/google"
+import {
+  Bricolage_Grotesque,
+  Geist_Mono,
+  Instrument_Serif,
+  Manrope,
+} from "next/font/google"
 import "./globals.css"
 import { profile, socials } from "@/data/portfolio"
 import { ThemeProvider } from "@/components/theme-provider"
@@ -7,8 +12,8 @@ import { ScrollProgress } from "@/components/scroll-progress"
 import { Toaster } from "@/components/ui/sonner"
 import { TooltipProvider } from "@/components/ui/tooltip"
 
-const inter = Inter({
-  variable: "--font-inter",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
   display: "swap",
 })
@@ -27,9 +32,10 @@ const instrumentSerif = Instrument_Serif({
   display: "swap",
 })
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
+  axes: ["opsz"],
   display: "swap",
 })
 
@@ -97,7 +103,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${geistMono.variable} ${instrumentSerif.variable} ${spaceGrotesk.variable} h-full antialiased`}
+      className={`${manrope.variable} ${geistMono.variable} ${instrumentSerif.variable} ${bricolage.variable} h-full antialiased`}
     >
       <body className="relative flex min-h-full flex-col">
         <a

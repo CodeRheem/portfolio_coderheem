@@ -25,7 +25,7 @@ export function SectionHeading({
       )}
     >
       {eyebrow ? (
-        <div className="flex items-center gap-2 font-mono text-[11px] tracking-[0.2em] text-muted-foreground uppercase">
+        <div className="flex items-center gap-2 text-muted-foreground eyebrow">
           <span className="size-1.5 rounded-full bg-primary" />
           {eyebrow}
         </div>

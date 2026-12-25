@@ -10,6 +10,12 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 
+const labelClass =
+  "mb-1 font-mono text-[10px] font-medium tracking-[0.16em] text-muted-foreground uppercase"
+
+const fieldClass =
+  "h-11 rounded-none border-0 border-b border-input bg-transparent px-0 text-sm shadow-none transition-[border-color,color] placeholder:text-muted-foreground/55 focus-visible:border-primary focus-visible:ring-0 dark:bg-transparent dark:focus-visible:border-primary aria-invalid:border-destructive"
+
 export function ContactForm() {
   const [pending, setPending] = useState(false)
 
@@ -71,20 +77,25 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-        <div className="space-y-1.5">
-          <Label htmlFor="name">Name</Label>
+    <form onSubmit={handleSubmit} className="space-y-5">
+      <div className="grid gap-x-6 gap-y-5 sm:grid-cols-2">
+        <div>
+          <Label htmlFor="name" className={labelClass}>
+            Name
+          </Label>
           <Input
             id="name"
             name="name"
             placeholder="Your name"
             autoComplete="name"
             required
+            className={fieldClass}
           />
         </div>
-        <div className="space-y-1.5">
-          <Label htmlFor="email">Email</Label>
+        <div>
+          <Label htmlFor="email" className={labelClass}>
+            Email
+          </Label>
           <Input
             id="email"
             name="email"
@@ -92,43 +103,51 @@ export function ContactForm() {
             placeholder="you@company.com"
             autoComplete="email"
             required
+            className={fieldClass}
           />
         </div>
       </div>
 
-      <div className="space-y-1.5">
-        <Label htmlFor="subject">Subject</Label>
+      <div>
+        <Label htmlFor="subject" className={labelClass}>
+          Subject
+        </Label>
         <Input
           id="subject"
           name="subject"
           placeholder="What can I help with?"
+          className={fieldClass}
         />
       </div>
 
-      <div className="space-y-1.5">
-        <Label htmlFor="message">Message</Label>
+      <div>
+        <Label htmlFor="message" className={labelClass}>
+          Message
+        </Label>
         <Textarea
           id="message"
           name="message"
           placeholder="Tell me about your project, timeline, and goals..."
-          className="min-h-28"
+          className={`${fieldClass} min-h-32 resize-none py-2.5`}
           required
         />
       </div>
 
-      <Button
-        type="submit"
-        size="lg"
-        disabled={pending}
-        className="h-10 w-full rounded-full px-5"
-      >
-        {pending ? (
-          <CircleNotch className="animate-spin" />
-        ) : (
-          <PaperPlaneTilt />
-        )}
-        {pending ? "Sending..." : "Send message"}
-      </Button>
+      <div className="pt-1">
+        <Button
+          type="submit"
+          size="lg"
+          disabled={pending}
+          className="w-full sm:w-auto sm:min-w-52"
+        >
+          {pending ? (
+            <CircleNotch weight="bold" className="animate-spin" />
+          ) : (
+            <PaperPlaneTilt weight="bold" />
+          )}
+          {pending ? "Sending..." : "Send message"}
+        </Button>
+      </div>
     </form>
   )
 }

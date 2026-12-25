@@ -1,14 +1,14 @@
-import Image from "next/image"
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr"
 import { profile, socials } from "@/data/portfolio"
 import { BrandIcon } from "@/components/brand/brand-icons"
+import { LogoMark } from "@/components/brand/logo-mark"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 const links = [
-  { label: "Case Study", href: "#work" },
+  { label: "Work", href: "#work" },
   { label: "Experience", href: "#experience" },
-  { label: "About Me", href: "#about" },
+  { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
   { label: "Resume", href: profile.resumeUrl, external: true },
 ]
@@ -17,38 +17,38 @@ const currentYear = new Date().getFullYear()
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border/50">
-      <div className="mx-auto w-full max-w-4xl px-4 py-12 sm:px-6">
+    <footer className="relative overflow-hidden border-t border-border/60">
+      <div className="mx-auto w-full max-w-5xl px-4 pt-14 pb-8 sm:px-6">
         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
           <div className="max-w-xs">
-            <a href="#home" className="flex items-center gap-2.5">
-              <span className="relative size-9 overflow-hidden rounded-full bg-secondary ring-2 ring-secondary">
-                <Image
-                  src={profile.avatar}
-                  alt=""
-                  fill
-                  sizes="36px"
-                  className="object-cover"
-                />
-              </span>
-              <span className="font-heading text-sm font-semibold tracking-tight">
+            <a
+              href="#home"
+              aria-label={`${profile.brand} — back to top`}
+              className="group/logo inline-flex items-center gap-2.5"
+            >
+              <LogoMark className="size-9 transition-transform duration-500 ease-out group-hover/logo:-rotate-6 group-hover/logo:scale-105" />
+              <span className="font-heading text-[17px] font-semibold tracking-[-0.035em]">
                 {profile.brand}
+                <span className="text-primary">.</span>
               </span>
             </a>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-3.5 text-sm leading-relaxed text-muted-foreground">
               {profile.role} crafting thoughtful, high-performance web
               experiences.
             </p>
           </div>
 
-          <nav className="flex flex-wrap gap-x-5 gap-y-2">
+          <nav
+            aria-label="Footer"
+            className="flex flex-wrap gap-x-5 gap-y-2.5"
+          >
             {links.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 target={link.external ? "_blank" : undefined}
                 rel={link.external ? "noopener noreferrer" : undefined}
-                className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                className="text-sm font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
               >
                 {link.label}
               </a>
@@ -65,7 +65,7 @@ export function SiteFooter() {
                 aria-label={social.label}
                 className={cn(
                   buttonVariants({ variant: "outline", size: "icon" }),
-                  "size-9 rounded-full text-muted-foreground hover:text-foreground"
+                  "text-muted-foreground hover:border-primary/40 hover:text-primary"
                 )}
               >
                 <BrandIcon name={social.icon} />
@@ -74,23 +74,14 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <svg
+        <p
           aria-hidden
-          className="my-8 h-px w-full overflow-visible text-muted-foreground opacity-60"
+          className="font-heading mt-12 bg-gradient-to-b from-foreground/[0.09] to-foreground/[0.015] bg-clip-text text-[clamp(3.5rem,15vw,10.5rem)] leading-[0.8] font-bold tracking-[-0.06em] text-transparent select-none"
         >
-          <line
-            x1="0"
-            y1="0"
-            x2="100%"
-            y2="0"
-            stroke="currentColor"
-            strokeWidth="1"
-            strokeDasharray="6 4"
-            strokeOpacity="0.35"
-          />
-        </svg>
+          {profile.brand}
+        </p>
 
-        <div className="flex flex-col gap-3 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-3 border-t border-border/60 pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {currentYear} {profile.name}
           </p>
@@ -100,8 +91,11 @@ export function SiteFooter() {
               href="#home"
               className="inline-flex items-center gap-1 transition-colors hover:text-foreground"
             >
-              Top
-              <ArrowUpRight className="size-3.5 rotate-[-45deg]" />
+              Back to top
+              <ArrowUpRight
+                weight="bold"
+                className="size-3.5 rotate-[-45deg]"
+              />
             </a>
           </p>
         </div>

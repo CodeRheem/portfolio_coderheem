@@ -70,8 +70,7 @@ function SheetContent({
               />
             }
           >
-            <XIcon
-            />
+            <XIcon weight="bold" />
             <span className="sr-only">Close</span>
           </SheetPrimitive.Close>
         )}

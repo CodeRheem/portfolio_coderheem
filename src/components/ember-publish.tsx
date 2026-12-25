@@ -150,7 +150,7 @@ export function EmberPublish({
           <span className="absolute inset-0 bg-secondary [clip-path:inset(0_100%_0_0)] transition-[clip-path] duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] group-focus-visible/ember:[clip-path:inset(0_0_0_0)] group-hover/ember:[clip-path:inset(0_0_0_0)]" />
         </span>
 
-        <span className="relative z-10 text-sm leading-none font-medium tracking-tight text-primary-foreground transition-colors duration-300 group-focus-visible/ember:text-secondary-foreground group-hover/ember:text-secondary-foreground">
+        <span className="relative z-10 text-[13px] leading-none font-semibold tracking-[-0.01em] text-primary-foreground transition-colors duration-300 group-focus-visible/ember:text-secondary-foreground group-hover/ember:text-secondary-foreground">
           {text}
         </span>
 
