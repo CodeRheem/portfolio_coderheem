@@ -32,7 +32,7 @@ const details = [
 
 export function Contact() {
   return (
-    <section id="contact" className="relative overflow-hidden py-20 sm:py-28">
+    <section id="contact" className="relative overflow-hidden py-12 sm:py-28">
       {/* Soft, slowly drifting colour fields — the only motion in this section */}
       <div
         aria-hidden
@@ -46,7 +46,7 @@ export function Contact() {
 
       <div className="mx-auto w-full max-w-5xl px-4 sm:px-6">
         {/* Mobile: a single composer card. Desktop: open, two-column spread */}
-        <div className="relative overflow-hidden rounded-[2rem] border border-border/70 bg-card/60 px-4 py-8 shadow-[0_28px_60px_-44px_rgba(18,34,24,0.55)] backdrop-blur-sm sm:overflow-visible sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none sm:backdrop-blur-none">
+        <div className="relative overflow-hidden rounded-[2rem] border border-border/70 bg-card/60 px-4 py-6 shadow-[0_28px_60px_-44px_rgba(18,34,24,0.55)] backdrop-blur-sm sm:overflow-visible sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none sm:backdrop-blur-none">
           {/* Centered invitation */}
           <Reveal>
             <div className="relative mx-auto flex max-w-3xl flex-col items-center text-center">
@@ -65,7 +65,7 @@ export function Contact() {
                 Open to frontend, fintech, and product conversations. Tell me
                 what you&apos;re building — or reach out directly.
               </p>
-              <div className="relative isolate mt-6 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-card/70 px-3.5 py-1.5 font-mono text-[10px] font-medium tracking-[0.16em] text-foreground/80 uppercase backdrop-blur">
+              <div className="relative isolate mt-5 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-card/70 px-3.5 py-1.5 font-mono text-[10px] font-medium tracking-[0.16em] text-foreground/80 uppercase backdrop-blur sm:mt-6">
                 <span
                   aria-hidden
                   className="animate-halo pointer-events-none absolute inset-0 rounded-full border border-primary/45 blur-[0.5px]"
@@ -83,7 +83,7 @@ export function Contact() {
             </div>
           </Reveal>
 
-          <div className="mt-12 grid gap-10 sm:mt-16 sm:gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16">
+          <div className="mt-8 grid gap-7 sm:mt-16 sm:gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16">
             {/* Direct lines */}
             <Reveal delay={100}>
               <div className="flex h-full flex-col">
@@ -92,7 +92,7 @@ export function Contact() {
                 </p>
                 <a
                   href={`mailto:${profile.email}`}
-                  className="group mt-3 flex max-w-full items-start gap-2 self-start"
+                  className="group mt-2.5 flex max-w-full items-start gap-2 self-start sm:mt-3"
                 >
                   <span className="font-heading min-w-0 text-[15px] leading-tight font-semibold tracking-[-0.03em] break-words underline decoration-primary/30 decoration-2 underline-offset-[6px] transition-colors duration-300 group-hover:text-primary group-hover:decoration-tertiary min-[380px]:text-base sm:text-2xl lg:text-[1.3rem]">
                     {profile.email}
@@ -104,7 +104,7 @@ export function Contact() {
                   />
                 </a>
 
-                <ul className="mt-9 border-t border-border/80">
+                <ul className="mt-6 border-t border-border/80 sm:mt-9">
                   {details.map((detail) => {
                     const row = (
                       <>
@@ -137,12 +137,12 @@ export function Contact() {
                         {detail.href ? (
                           <a
                             href={detail.href}
-                            className="group flex items-center gap-4 py-4"
+                            className="group flex items-center gap-4 py-3.5 sm:py-4"
                           >
                             {row}
                           </a>
                         ) : (
-                          <div className="flex items-center gap-4 py-4">
+                          <div className="flex items-center gap-4 py-3.5 sm:py-4">
                             {row}
                           </div>
                         )}
@@ -151,7 +151,7 @@ export function Contact() {
                   })}
                 </ul>
 
-                <div className="mt-7 flex items-center gap-2.5">
+                <div className="mt-6 flex items-center gap-2.5 sm:mt-7">
                   <span className="font-mono text-[10px] font-medium tracking-[0.16em] text-muted-foreground uppercase">
                     Elsewhere
                   </span>
@@ -184,7 +184,7 @@ export function Contact() {
                 <p className="mt-1.5 text-sm text-muted-foreground">
                   Fill in the details and I&apos;ll be in touch.
                 </p>
-                <div className="mt-7">
+                <div className="mt-5 sm:mt-7">
                   <ContactForm />
                 </div>
               </div>

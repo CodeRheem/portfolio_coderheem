@@ -77,8 +77,8 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
-      <div className="grid gap-x-6 gap-y-5 sm:grid-cols-2">
+    <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
+      <div className="grid gap-x-6 gap-y-4 sm:grid-cols-2 sm:gap-y-5">
         <div>
           <Label htmlFor="name" className={labelClass}>
             Name
@@ -133,7 +133,7 @@ export function ContactForm() {
         />
       </div>
 
-      <div className="pt-1">
+      <div className="pt-0.5 sm:pt-1">
         <Button
           type="submit"
           size="lg"

@@ -86,11 +86,6 @@ export function Projects() {
               <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
                 Two products shipped end to end — walkthroughs on request.
               </p>
-              <p className="mt-4 flex items-center gap-2 font-mono text-[10px] font-medium tracking-[0.18em] text-muted-foreground uppercase sm:hidden">
-                <span className="text-tertiary">Swipe</span>
-                <span className="h-px w-5 bg-tertiary/50" />
-                {projects.length} projects
-              </p>
             </div>
           </Reveal>
           <Reveal delay={100}>
@@ -107,8 +102,8 @@ export function Projects() {
           </Reveal>
         </div>
 
-        {/* Mobile: swipeable snap rail. Desktop: alternating editorial rows */}
-        <div className="-mx-4 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pt-1 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:mt-16 sm:block sm:space-y-24 sm:overflow-visible sm:p-0">
+        {/* Mobile: stacked cards. Desktop: alternating editorial rows */}
+        <div className="mt-8 space-y-5 sm:mt-16 sm:space-y-24">
           {projects.map((project, index) => {
             const reversed = index % 2 === 1
             const isLive = project.href.startsWith("http")
@@ -116,7 +111,7 @@ export function Projects() {
             return (
               <article
                 key={project.title}
-                className="group flex min-w-[86%] snap-center flex-col gap-5 rounded-[1.75rem] border border-border/70 bg-card/75 p-3.5 shadow-[0_24px_48px_-36px_rgba(18,34,24,0.5)] backdrop-blur sm:grid sm:min-w-0 sm:grid-cols-1 sm:items-center sm:gap-7 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none sm:backdrop-blur-none lg:grid-cols-12 lg:gap-12"
+                className="group flex flex-col gap-5 rounded-[1.75rem] border border-border/70 bg-card/75 p-3.5 shadow-[0_24px_48px_-36px_rgba(18,34,24,0.5)] backdrop-blur sm:grid sm:grid-cols-1 sm:items-center sm:gap-7 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none sm:backdrop-blur-none lg:grid-cols-12 lg:gap-12"
               >
                 <Reveal
                   delay={80}

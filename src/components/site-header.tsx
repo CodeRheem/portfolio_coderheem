@@ -323,18 +323,18 @@ export function SiteHeader() {
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2.5">
+                  <div className="flex flex-col gap-2.5">
                     <EmberPublish
                       href={profile.resumeUrl}
                       onActivate={() => setOpen(false)}
-                      className="h-11 w-full px-5"
+                      className="h-11 w-full justify-center px-5"
                     />
                     <a
                       href={`mailto:${profile.email}`}
                       onClick={() => setOpen(false)}
                       className={cn(
                         buttonVariants({ size: "default" }),
-                        "h-11 w-full px-5"
+                        "h-11 w-full justify-center px-5 text-center"
                       )}
                     >
                       Get in touch
