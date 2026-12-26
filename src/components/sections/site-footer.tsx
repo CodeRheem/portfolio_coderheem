@@ -18,7 +18,7 @@ const currentYear = new Date().getFullYear()
 export function SiteFooter() {
   return (
     <footer className="relative overflow-hidden border-t border-border/60">
-      <div className="mx-auto w-full max-w-5xl px-4 pt-14 pb-8 sm:px-6">
+      <div className="mx-auto w-full max-w-5xl px-4 pt-14 pb-28 sm:px-6 md:pb-8">
         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
           <div className="max-w-xs">
             <a

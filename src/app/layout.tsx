@@ -122,7 +122,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           <TooltipProvider delay={200}>
             {children}
-            <Toaster position="bottom-right" />
+            <Toaster
+              position="bottom-right"
+              mobileOffset={{ bottom: 92, right: 16 }}
+            />
           </TooltipProvider>
         </ThemeProvider>
         <script

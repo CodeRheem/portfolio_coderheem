@@ -1,4 +1,5 @@
 import { SiteHeader } from "@/components/site-header"
+import { MobileBottomNav } from "@/components/mobile-bottom-nav"
 import { About } from "@/components/sections/about"
 import { Contact } from "@/components/sections/contact"
 import { Experience } from "@/components/sections/experience"
@@ -18,6 +19,7 @@ export default function Home() {
         <Contact />
       </main>
       <SiteFooter />
+      <MobileBottomNav />
     </>
   )
 }

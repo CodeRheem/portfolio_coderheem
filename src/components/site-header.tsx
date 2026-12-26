@@ -1,87 +1,13 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import {
-  ArrowUpRight,
-  Briefcase,
-  EnvelopeSimple,
-  List,
-  SquaresFour,
-  User,
-} from "@phosphor-icons/react/dist/ssr"
-import { profile, socials } from "@/data/portfolio"
-import { BrandIcon } from "@/components/brand/brand-icons"
+import { profile } from "@/data/portfolio"
+import { siteNav } from "@/data/nav"
+import { useActiveSection } from "@/hooks/use-active-section"
 import { LogoMark } from "@/components/brand/logo-mark"
 import { EmberPublish } from "@/components/ember-publish"
 import { ThemeToggle } from "@/components/theme-toggle"
-import { buttonVariants } from "@/components/ui/button"
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet"
 import { cn } from "@/lib/utils"
-
-const nav = [
-  { id: "work", index: "01", label: "Work", href: "#work", icon: SquaresFour },
-  {
-    id: "experience",
-    index: "02",
-    label: "Experience",
-    href: "#experience",
-    icon: Briefcase,
-  },
-  { id: "about", index: "03", label: "About", href: "#about", icon: User },
-  {
-    id: "contact",
-    index: "04",
-    label: "Contact",
-    href: "#contact",
-    icon: EnvelopeSimple,
-  },
-]
-
-function useActiveSection() {
-  const [active, setActive] = useState("")
-
-  useEffect(() => {
-    let frame = 0
-
-    const update = () => {
-      frame = 0
-      const marker = window.innerHeight * 0.4
-      let current = ""
-
-      for (const item of nav) {
-        const section = document.getElementById(item.id)
-        if (section && section.getBoundingClientRect().top <= marker) {
-          current = item.id
-        }
-      }
-
-      setActive(current)
-    }
-
-    const request = () => {
-      if (!frame) frame = window.requestAnimationFrame(update)
-    }
-
-    update()
-    window.addEventListener("scroll", request, { passive: true })
-    window.addEventListener("resize", request)
-
-    return () => {
-      window.removeEventListener("scroll", request)
-      window.removeEventListener("resize", request)
-      if (frame) window.cancelAnimationFrame(frame)
-    }
-  }, [])
-
-  return active
-}
 
 function useScrolled(threshold = 24) {
   const [scrolled, setScrolled] = useState(false)
@@ -111,7 +37,6 @@ function useScrolled(threshold = 24) {
 }
 
 export function SiteHeader() {
-  const [open, setOpen] = useState(false)
   const [indicator, setIndicator] = useState({
     left: 0,
     width: 0,
@@ -196,7 +121,7 @@ export function SiteHeader() {
                 opacity: indicator.visible ? 1 : 0,
               }}
             />
-            {nav.map((item) => {
+            {siteNav.map((item) => {
               const isActive = active === item.id
               return (
                 <a
@@ -234,135 +159,6 @@ export function SiteHeader() {
             href={profile.resumeUrl}
             className="hidden sm:inline-flex"
           />
-
-          <Sheet open={open} onOpenChange={setOpen}>
-            <SheetTrigger
-              aria-label="Open menu"
-              className={cn(
-                buttonVariants({ variant: "outline", size: "icon" }),
-                "md:hidden"
-              )}
-            >
-              <List weight="bold" />
-            </SheetTrigger>
-            <SheetContent
-              side="right"
-              className="w-[90%] gap-0 border-l border-border bg-card p-0 text-foreground sm:max-w-md"
-            >
-              <div
-                aria-hidden
-                className="pointer-events-none absolute inset-0 overflow-hidden"
-              >
-                <div className="absolute -top-24 -right-20 size-72 rounded-full bg-[radial-gradient(circle,color-mix(in_oklch,var(--primary)_30%,transparent),transparent_68%)]" />
-                <div className="absolute -bottom-24 -left-16 size-64 rounded-full bg-[radial-gradient(circle,color-mix(in_oklch,var(--tertiary)_32%,transparent),transparent_70%)] blur-2xl" />
-                <div className="absolute inset-0 bg-grid opacity-[0.14] [mask-image:radial-gradient(ellipse_at_top,black,transparent_75%)]" />
-              </div>
-
-              <div className="relative flex h-full flex-col">
-                <SheetHeader className="px-6 pt-6 pr-14 pb-2">
-                  <SheetTitle className="flex items-center gap-3 text-foreground">
-                    <LogoMark className="size-10" />
-                    <span className="flex flex-col leading-none">
-                      <span className="font-heading text-lg font-semibold tracking-[-0.035em]">
-                        {profile.brand}
-                        <span className="text-primary">.</span>
-                      </span>
-                      <span className="mt-1.5 font-mono text-[9px] font-medium tracking-[0.18em] text-muted-foreground uppercase">
-                        {profile.role}
-                      </span>
-                    </span>
-                  </SheetTitle>
-                  <SheetDescription className="sr-only">
-                    Site navigation and contact links
-                  </SheetDescription>
-                </SheetHeader>
-
-                <nav
-                  aria-label="Mobile"
-                  className="flex flex-1 flex-col justify-center px-4 py-6"
-                >
-                  {nav.map((item) => {
-                    const isActive = active === item.id
-                    return (
-                      <a
-                        key={item.id}
-                        href={item.href}
-                        onClick={() => setOpen(false)}
-                        aria-current={isActive ? "location" : undefined}
-                        className={cn(
-                          "group flex items-center gap-4 border-b border-border/70 px-3 py-4 transition-colors last:border-0",
-                          isActive
-                            ? "text-primary"
-                            : "text-foreground hover:text-primary"
-                        )}
-                      >
-                        <span className="font-mono text-[11px] font-medium tracking-[0.16em] text-tertiary">
-                          {item.index}
-                        </span>
-                        <span className="font-heading text-[1.75rem] leading-none font-semibold tracking-[-0.035em]">
-                          {item.label}
-                        </span>
-                        <ArrowUpRight
-                          weight="bold"
-                          aria-hidden
-                          className="ml-auto size-5 opacity-40 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
-                        />
-                      </a>
-                    )
-                  })}
-                </nav>
-
-                <div className="space-y-5 border-t border-border/70 px-6 py-6">
-                  <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                    <span className="relative flex size-2 shrink-0">
-                      <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-60" />
-                      <span className="relative inline-flex size-2 rounded-full bg-primary" />
-                    </span>
-                    <span>
-                      {profile.availability} · {profile.location}
-                    </span>
-                  </div>
-
-                  <div className="flex flex-col gap-2.5">
-                    <EmberPublish
-                      href={profile.resumeUrl}
-                      onActivate={() => setOpen(false)}
-                      className="h-11 w-full justify-center px-5"
-                    />
-                    <a
-                      href={`mailto:${profile.email}`}
-                      onClick={() => setOpen(false)}
-                      className={cn(
-                        buttonVariants({ size: "default" }),
-                        "h-11 w-full justify-center px-5 text-center"
-                      )}
-                    >
-                      Get in touch
-                      <ArrowUpRight weight="bold" />
-                    </a>
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    {socials.map((social) => (
-                      <a
-                        key={social.label}
-                        href={social.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={social.label}
-                        className={buttonVariants({
-                          variant: "outline",
-                          size: "icon",
-                        })}
-                      >
-                        <BrandIcon name={social.icon} />
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </SheetContent>
-          </Sheet>
         </div>
       </div>
     </header>
