@@ -14,7 +14,7 @@ const labelClass =
   "mb-1 font-mono text-[10px] font-medium tracking-[0.16em] text-muted-foreground uppercase"
 
 const fieldClass =
-  "h-11 rounded-none border-0 border-b border-input bg-transparent px-0 text-sm shadow-none transition-[border-color,color] placeholder:text-muted-foreground/55 focus-visible:border-primary focus-visible:ring-0 dark:bg-transparent dark:focus-visible:border-primary aria-invalid:border-destructive"
+  "h-11 rounded-none border-0 border-b border-input bg-transparent px-0 text-sm shadow-none transition-[border-color,background-color,color] placeholder:text-muted-foreground/55 focus-visible:border-primary focus-visible:ring-0 dark:bg-transparent dark:focus-visible:border-primary aria-invalid:border-destructive max-sm:rounded-xl max-sm:border max-sm:border-input/70 max-sm:bg-background/55 max-sm:px-3.5 max-sm:focus-visible:border-primary max-sm:focus-visible:bg-background"
 
 export function ContactForm() {
   const [pending, setPending] = useState(false)

@@ -22,7 +22,7 @@ function ProjectPreview({ project }: { project: Project }) {
           <span className="ml-2 truncate rounded-full border border-border/60 bg-background/70 px-2.5 py-0.5 font-mono text-[10px] text-muted-foreground">
             {project.domain}
           </span>
-          <span className="ml-auto shrink-0 rounded-full bg-foreground/10 px-2.5 py-0.5 font-mono text-[9px] font-medium tracking-[0.06em] text-foreground uppercase">
+          <span className="ml-auto shrink-0 rounded-full bg-tertiary/15 px-2.5 py-0.5 font-mono text-[9px] font-medium tracking-[0.06em] text-tertiary uppercase">
             {project.metric}
           </span>
         </div>
@@ -73,8 +73,8 @@ export function Projects() {
           <Reveal>
             <div className="max-w-2xl">
               <div className="eyebrow flex items-center gap-2.5 text-muted-foreground">
-                <span className="text-primary">01</span>
-                <span className="h-px w-6 bg-primary/50" />
+                <span className="text-tertiary">01</span>
+                <span className="h-px w-6 bg-tertiary/50" />
                 Selected work
               </div>
               <h2 className="mt-4 font-heading text-3xl leading-[1.02] font-semibold tracking-[-0.04em] sm:text-[2.75rem]">
@@ -85,6 +85,11 @@ export function Projects() {
               </h2>
               <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
                 Two products shipped end to end — walkthroughs on request.
+              </p>
+              <p className="mt-4 flex items-center gap-2 font-mono text-[10px] font-medium tracking-[0.18em] text-muted-foreground uppercase sm:hidden">
+                <span className="text-tertiary">Swipe</span>
+                <span className="h-px w-5 bg-tertiary/50" />
+                {projects.length} projects
               </p>
             </div>
           </Reveal>
@@ -102,7 +107,8 @@ export function Projects() {
           </Reveal>
         </div>
 
-        <div className="mt-12 space-y-14 sm:mt-16 sm:space-y-24">
+        {/* Mobile: swipeable snap rail. Desktop: alternating editorial rows */}
+        <div className="-mx-4 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pt-1 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:mt-16 sm:block sm:space-y-24 sm:overflow-visible sm:p-0">
           {projects.map((project, index) => {
             const reversed = index % 2 === 1
             const isLive = project.href.startsWith("http")
@@ -110,7 +116,7 @@ export function Projects() {
             return (
               <article
                 key={project.title}
-                className="group grid items-center gap-7 lg:grid-cols-12 lg:gap-12"
+                className="group flex min-w-[86%] snap-center flex-col gap-5 rounded-[1.75rem] border border-border/70 bg-card/75 p-3.5 shadow-[0_24px_48px_-36px_rgba(18,34,24,0.5)] backdrop-blur sm:grid sm:min-w-0 sm:grid-cols-1 sm:items-center sm:gap-7 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none sm:backdrop-blur-none lg:grid-cols-12 lg:gap-12"
               >
                 <Reveal
                   delay={80}
@@ -135,12 +141,12 @@ export function Projects() {
                   delay={160}
                   className={cn("lg:col-span-5", reversed && "lg:order-1")}
                 >
-                  <div className="flex flex-col">
+                  <div className="flex flex-col px-1.5 pb-2 sm:px-0 sm:pb-0">
                     <div className="flex items-center gap-3">
-                      <span className="font-mono text-[11px] font-medium tracking-[0.2em] text-primary uppercase">
+                      <span className="font-mono text-[11px] font-medium tracking-[0.2em] text-tertiary uppercase">
                         {String(index + 1).padStart(2, "0")}
                       </span>
-                      <span className="h-px flex-1 bg-border" />
+                      <span className="h-px flex-1 bg-tertiary/40" />
                       <span className="font-mono text-[11px] text-muted-foreground">
                         {project.year}
                       </span>
@@ -160,7 +166,7 @@ export function Projects() {
                       {project.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="rounded-full border border-border/80 bg-card/60 px-2.5 py-1 text-[11px] font-medium text-muted-foreground"
+                          className="rounded-full border border-border/80 bg-card/60 px-2.5 py-1 text-[11px] font-medium text-muted-foreground transition-colors hover:border-tertiary/45 hover:text-foreground"
                         >
                           {tag}
                         </span>

@@ -37,10 +37,10 @@ export function About() {
       <div className="mx-auto w-full max-w-5xl px-4 sm:px-6">
         {/* Centered opening statement */}
         <Reveal>
-          <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+          <div className="mx-auto flex max-w-3xl flex-col items-start text-left sm:items-center sm:text-center">
             <div className="eyebrow flex items-center gap-2.5 text-muted-foreground">
-              <span className="text-primary">03</span>
-              <span className="h-px w-6 bg-primary/50" />
+              <span className="text-tertiary">03</span>
+              <span className="h-px w-6 bg-tertiary/50" />
               About
             </div>
             <h2 className="mt-4 font-heading text-3xl leading-[1.02] font-semibold tracking-[-0.04em] text-balance sm:text-[2.75rem] lg:text-[3.1rem]">
@@ -54,38 +54,43 @@ export function About() {
               I turn product ideas into polished interfaces — from first
               wireframe to production.
             </p>
+            <p className="mt-4 flex items-center gap-2 font-mono text-[10px] font-medium tracking-[0.18em] text-muted-foreground uppercase sm:hidden">
+              <span className="text-tertiary">Profile</span>
+              <span className="h-px w-5 bg-tertiary/50" />
+              {profile.name.split(" ")[0]}
+            </p>
           </div>
         </Reveal>
 
         <div className="mt-14 grid gap-12 sm:mt-20 lg:grid-cols-12 lg:items-start lg:gap-14">
           {/* Arched portrait column */}
           <Reveal delay={100} className="lg:col-span-5">
-            <div className="relative mx-auto w-full max-w-[19rem] pb-9 lg:max-w-none">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[2rem] border border-border/70 bg-secondary/60 shadow-[0_36px_64px_-42px_rgba(18,34,24,0.55)]">
+            <div className="relative mx-auto w-full max-w-none pb-9 sm:max-w-[19rem] lg:max-w-none">
+              <div className="relative aspect-[5/4] overflow-hidden rounded-[2rem] border border-border/70 bg-secondary/60 shadow-[0_36px_64px_-42px_rgba(18,34,24,0.55)] sm:aspect-[4/5] sm:rounded-t-[999px] sm:rounded-b-[2rem]">
                 <Image
                   src={profile.avatar}
                   alt={`${profile.name} portrait`}
                   fill
-                  sizes="(max-width: 1024px) 300px, 380px"
-                  className="object-cover object-center transition-transform duration-700 ease-out hover:scale-[1.03]"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 300px, 380px"
+                  className="object-cover object-[center_28%] transition-transform duration-700 ease-out hover:scale-[1.03] sm:object-center"
                 />
                 <div
                   aria-hidden
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-primary/25 via-transparent to-transparent"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-tertiary/30 via-transparent to-transparent"
                 />
               </div>
 
               <div
                 aria-hidden
-                className="absolute top-8 -right-3 grid size-14 rotate-6 place-items-center rounded-full border border-border/70 bg-card shadow-[0_16px_30px_-20px_rgba(18,34,24,0.55)] sm:-right-5 sm:size-16"
+                className="absolute top-3 right-3 grid size-14 rotate-6 place-items-center rounded-full border border-tertiary/35 bg-card shadow-[0_16px_30px_-20px_rgba(18,34,24,0.55)] sm:top-8 sm:-right-5 sm:size-16"
               >
-                <Sparkle weight="duotone" className="size-6 text-primary" />
+                <Sparkle weight="duotone" className="size-6 text-tertiary" />
               </div>
 
               <div className="absolute bottom-0 left-1/2 w-[88%] -translate-x-1/2 rounded-2xl border border-border/70 bg-card/95 px-4 py-3.5 shadow-[0_22px_44px_-30px_rgba(18,34,24,0.55)] backdrop-blur">
                 <div className="flex items-center gap-3">
                   <span className="relative flex size-2 shrink-0">
-                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-60" />
+                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-tertiary opacity-60" />
                     <span className="relative inline-flex size-2 rounded-full bg-primary" />
                   </span>
                   <div>
@@ -118,13 +123,13 @@ export function About() {
                 </p>
               </div>
 
-              <ul className="mt-8 border-t border-border/80">
+              <ul className="mt-8 grid gap-2 sm:border-t sm:border-border/80">
                 {facts.map((fact) => (
                   <li
                     key={fact.text}
-                    className="flex items-center gap-3 border-b border-border/80 py-3.5 text-sm font-medium text-foreground/90"
+                    className="flex items-center gap-3 rounded-2xl border border-border/70 bg-card/60 px-3.5 py-3 text-sm font-medium text-foreground/90 sm:rounded-none sm:border-0 sm:border-b sm:border-border/80 sm:bg-transparent sm:px-0 sm:py-3.5"
                   >
-                    <span className="grid size-7 shrink-0 place-items-center rounded-full border border-border/70 bg-card/70 text-primary">
+                    <span className="grid size-7 shrink-0 place-items-center rounded-full border border-tertiary/30 bg-card/70 text-tertiary">
                       <fact.icon weight="duotone" className="size-3.5" />
                     </span>
                     {fact.text}
@@ -132,7 +137,7 @@ export function About() {
                 ))}
               </ul>
 
-              <div className="mt-10">
+              <div className="mt-10 max-sm:rounded-3xl max-sm:border max-sm:border-border/70 max-sm:bg-card/55 max-sm:p-4">
                 <div className="flex items-end justify-between gap-3">
                   <div>
                     <p className="font-mono text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase">
@@ -158,7 +163,7 @@ export function About() {
                         <TabsTrigger
                           key={group.id}
                           value={group.id}
-                          className="h-auto flex-none gap-1.5 px-2.5 py-3 text-xs font-semibold after:bottom-0 after:bg-primary data-active:text-primary sm:px-3 sm:text-[13px]"
+                          className="h-auto flex-none gap-1.5 px-2.5 py-3 text-xs font-semibold after:bottom-0 after:bg-tertiary data-active:text-primary sm:px-3 sm:text-[13px]"
                         >
                           <Icon
                             weight="duotone"
@@ -185,7 +190,7 @@ export function About() {
                         {group.skills.map((skill) => (
                           <span
                             key={skill}
-                            className="rounded-full border border-border/80 bg-card/60 px-3 py-1.5 text-xs font-medium text-foreground/85 transition-colors hover:border-primary/40 hover:bg-secondary/60 hover:text-foreground"
+                            className="rounded-full border border-border/80 bg-card/60 px-3 py-1.5 text-xs font-medium text-foreground/85 transition-colors hover:border-tertiary/45 hover:bg-tertiary/10 hover:text-foreground"
                           >
                             {skill}
                           </span>

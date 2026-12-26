@@ -254,6 +254,7 @@ export function SiteHeader() {
                 className="pointer-events-none absolute inset-0 overflow-hidden"
               >
                 <div className="absolute -top-24 -right-20 size-72 rounded-full bg-[radial-gradient(circle,color-mix(in_oklch,var(--primary)_30%,transparent),transparent_68%)]" />
+                <div className="absolute -bottom-24 -left-16 size-64 rounded-full bg-[radial-gradient(circle,color-mix(in_oklch,var(--tertiary)_32%,transparent),transparent_70%)] blur-2xl" />
                 <div className="absolute inset-0 bg-grid opacity-[0.14] [mask-image:radial-gradient(ellipse_at_top,black,transparent_75%)]" />
               </div>
 
@@ -295,7 +296,7 @@ export function SiteHeader() {
                             : "text-foreground hover:text-primary"
                         )}
                       >
-                        <span className="font-mono text-[11px] font-medium tracking-[0.16em] text-muted-foreground">
+                        <span className="font-mono text-[11px] font-medium tracking-[0.16em] text-tertiary">
                           {item.index}
                         </span>
                         <span className="font-heading text-[1.75rem] leading-none font-semibold tracking-[-0.035em]">
@@ -322,15 +323,19 @@ export function SiteHeader() {
                     </span>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2.5">
+                  <div className="grid grid-cols-2 gap-2.5">
                     <EmberPublish
                       href={profile.resumeUrl}
                       onActivate={() => setOpen(false)}
+                      className="h-11 w-full px-5"
                     />
                     <a
                       href={`mailto:${profile.email}`}
                       onClick={() => setOpen(false)}
-                      className={buttonVariants({ size: "default" })}
+                      className={cn(
+                        buttonVariants({ size: "default" }),
+                        "h-11 w-full px-5"
+                      )}
                     >
                       Get in touch
                       <ArrowUpRight weight="bold" />

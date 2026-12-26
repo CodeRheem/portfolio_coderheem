@@ -48,7 +48,7 @@ export function SiteFooter() {
                 href={link.href}
                 target={link.external ? "_blank" : undefined}
                 rel={link.external ? "noopener noreferrer" : undefined}
-                className="text-sm font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
+                className="text-sm font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-tertiary hover:underline"
               >
                 {link.label}
               </a>
@@ -65,7 +65,7 @@ export function SiteFooter() {
                 aria-label={social.label}
                 className={cn(
                   buttonVariants({ variant: "outline", size: "icon" }),
-                  "text-muted-foreground hover:border-primary/40 hover:text-primary"
+                  "text-muted-foreground hover:border-tertiary/45 hover:text-tertiary"
                 )}
               >
                 <BrandIcon name={social.icon} />
@@ -74,12 +74,11 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <p
-          aria-hidden
-          className="font-heading mt-12 bg-gradient-to-b from-foreground/[0.09] to-foreground/[0.015] bg-clip-text text-[clamp(3.5rem,15vw,10.5rem)] leading-[0.8] font-bold tracking-[-0.06em] text-transparent select-none"
-        >
-          {profile.brand}
-        </p>
+        <div aria-hidden className="mt-12 flex justify-center overflow-hidden">
+          <p className="font-heading w-full bg-gradient-to-b from-tertiary/40 via-foreground/15 to-transparent bg-clip-text text-center text-[clamp(3.75rem,16vw,11rem)] leading-[0.8] font-bold tracking-[-0.06em] whitespace-nowrap text-transparent select-none">
+            {profile.brand}
+          </p>
+        </div>
 
         <div className="mt-8 flex flex-col gap-3 border-t border-border/60 pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>
@@ -89,7 +88,7 @@ export function SiteFooter() {
             <span>{profile.location}</span>
             <a
               href="#home"
-              className="inline-flex items-center gap-1 transition-colors hover:text-foreground"
+              className="inline-flex items-center gap-1 transition-colors hover:text-tertiary"
             >
               Back to top
               <ArrowUpRight

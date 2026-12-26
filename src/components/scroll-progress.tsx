@@ -31,7 +31,7 @@ export function ScrollProgress() {
       aria-hidden
       className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-[2px]"
     >
-      <div ref={ref} className="h-full w-full bg-primary" />
+      <div ref={ref} className="h-full w-full bg-gradient-to-r from-primary to-tertiary" />
     </div>
   )
 }

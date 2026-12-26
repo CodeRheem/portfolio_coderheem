@@ -35,8 +35,8 @@ export function Experience() {
           <Reveal>
             <div className="max-w-2xl">
               <div className="eyebrow flex items-center gap-2.5 text-muted-foreground">
-                <span className="text-primary">02</span>
-                <span className="h-px w-6 bg-primary/50" />
+                <span className="text-tertiary">02</span>
+                <span className="h-px w-6 bg-tertiary/50" />
                 Experience
               </div>
               <h2 className="mt-4 font-heading text-3xl leading-[1.02] font-semibold tracking-[-0.04em] sm:text-[2.75rem]">
@@ -71,18 +71,18 @@ export function Experience() {
           </Reveal>
         </div>
 
-        {/* Career ledger — ruled rows instead of boxed cards */}
-        <ol className="mt-12 border-b border-border/80 sm:mt-16">
+        {/* Career ledger — vertical timeline on mobile, ruled rows on desktop */}
+        <ol className="relative mt-10 ml-2.5 border-l border-tertiary/35 pl-5 sm:mt-16 sm:ml-0 sm:border-b sm:border-l-0 sm:border-border/80 sm:pl-0">
           {orderedExperience.map((job, index) => {
             const current = /present/i.test(job.period)
 
             return (
               <li key={`${job.company}-${job.period}`} className="group">
                 <Reveal delay={index * 100}>
-                  <div className="relative grid gap-4 border-t border-border/80 py-7 sm:grid-cols-[9.5rem_1fr] sm:gap-8 sm:py-9 lg:grid-cols-[11rem_1fr_5rem] lg:gap-12">
+                  <div className="relative grid gap-3 border-border/80 py-6 sm:grid-cols-[9.5rem_1fr] sm:gap-8 sm:border-t sm:py-9 lg:grid-cols-[11rem_1fr_5rem] lg:gap-12">
                     <span
                       aria-hidden
-                      className="absolute -top-[5px] left-0 size-[9px] rounded-full border border-primary/70 bg-background transition-transform duration-500 group-hover:scale-125"
+                      className="absolute top-[27px] -left-[24.5px] size-[9px] rounded-full border border-tertiary/70 bg-background transition-transform duration-500 group-hover:scale-125 sm:top-[-5px] sm:left-0"
                     >
                       <span
                         className={cn(
@@ -138,7 +138,7 @@ export function Experience() {
 
                     <span
                       aria-hidden
-                      className="font-display hidden text-5xl leading-none text-primary/30 italic select-none lg:block lg:text-right lg:text-6xl"
+                      className="font-display hidden text-5xl leading-none text-tertiary/35 italic select-none lg:block lg:text-right lg:text-6xl"
                     >
                       {String(index + 1).padStart(2, "0")}
                     </span>
@@ -163,7 +163,7 @@ export function Experience() {
                 <span className="font-display text-2xl whitespace-nowrap text-foreground/55 italic sm:text-3xl">
                   {item}
                 </span>
-                <span className="text-base text-primary/70">✦</span>
+                <span className="text-base text-tertiary/80">✦</span>
               </span>
             ))}
           </div>

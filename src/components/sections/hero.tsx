@@ -68,7 +68,7 @@ function Headline() {
             aria-hidden
             viewBox="0 0 200 12"
             preserveAspectRatio="none"
-            className="pointer-events-none absolute -bottom-1 left-0 h-2.5 w-full overflow-visible text-primary sm:-bottom-2 sm:h-3"
+            className="pointer-events-none absolute -bottom-1 left-0 h-2.5 w-full overflow-visible text-tertiary sm:-bottom-2 sm:h-3"
           >
             <path
               d="M2 8.5C36 3.5 78 2.5 116 5.2c26 1.8 54 2.6 82 0.8"
@@ -76,7 +76,7 @@ function Headline() {
               stroke="currentColor"
               strokeWidth="2.6"
               strokeLinecap="round"
-              opacity="0.75"
+              opacity="0.85"
             />
           </svg>
         </span>
@@ -187,6 +187,7 @@ export function Hero() {
         <div className="absolute inset-0 bg-grid opacity-70 [mask-image:radial-gradient(ellipse_72%_58%_at_50%_0%,black,transparent)]" />
         <div className="absolute inset-x-0 top-0 h-[32rem] bg-[radial-gradient(ellipse_at_top,color-mix(in_oklch,var(--secondary)_48%,transparent),transparent_66%)]" />
         <div className="absolute top-1/3 -left-24 size-72 rounded-full bg-[radial-gradient(circle,color-mix(in_oklch,var(--primary)_12%,transparent),transparent_70%)]" />
+        <div className="absolute top-2/3 -right-20 size-72 rounded-full bg-[radial-gradient(circle,color-mix(in_oklch,var(--tertiary)_16%,transparent),transparent_70%)]" />
       </div>
 
       <div className="mx-auto w-full max-w-4xl px-4 sm:px-6">
@@ -205,7 +206,7 @@ export function Hero() {
           </div>
           <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-card/80 px-3.5 py-1.5 font-mono text-[10px] font-medium tracking-[0.16em] text-foreground/80 uppercase shadow-[0_8px_22px_-18px_rgba(18,34,24,0.6)] backdrop-blur">
             <span className="relative flex size-1.5">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-50" />
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-tertiary opacity-60" />
               <span className="relative inline-flex size-1.5 rounded-full bg-primary" />
             </span>
             {profile.availability}
@@ -230,7 +231,7 @@ export function Hero() {
 
           <div className="pointer-events-none absolute top-3 -right-2 hidden rotate-3 lg:block xl:-right-8">
             <span className="font-heading inline-flex items-center gap-1.5 rounded-2xl rounded-bl-md border border-primary/15 bg-secondary px-3.5 py-2 text-[13px] font-semibold tracking-[-0.01em] text-secondary-foreground shadow-[0_16px_30px_-16px_rgba(18,34,24,0.5)]">
-              <MapPin weight="duotone" className="size-4 text-primary" />
+              <MapPin weight="duotone" className="size-4 text-tertiary" />
               {profile.location}
             </span>
           </div>
@@ -250,7 +251,10 @@ export function Hero() {
             <a
               data-hero-action
               href="#work"
-              className={buttonVariants({ size: "lg" })}
+              className={cn(
+                buttonVariants({ size: "lg" }),
+                "h-12 px-6 sm:px-7"
+              )}
             >
               View selected work
               <ArrowUpRight
@@ -263,7 +267,10 @@ export function Hero() {
             <a
               data-hero-action
               href="#contact"
-              className={buttonVariants({ variant: "outline", size: "lg" })}
+              className={cn(
+                buttonVariants({ variant: "outline", size: "lg" }),
+                "h-12 px-6 sm:px-7"
+              )}
             >
               <EnvelopeSimple weight="duotone" className="text-primary" />
               Get in touch
@@ -285,7 +292,7 @@ export function Hero() {
               aria-label={social.label}
               className={cn(
                 buttonVariants({ variant: "outline", size: "icon" }),
-                "text-muted-foreground hover:border-primary/40 hover:text-primary"
+                "text-muted-foreground hover:border-tertiary/45 hover:text-tertiary"
               )}
             >
               <BrandIcon name={social.icon} />

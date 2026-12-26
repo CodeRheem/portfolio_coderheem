@@ -8,7 +8,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground shadow-[inset_0_1px_0_color-mix(in_oklch,white_22%,transparent),0_14px_28px_-15px_color-mix(in_oklch,var(--primary)_85%,transparent)] before:pointer-events-none before:absolute before:inset-0 before:-translate-x-[130%] before:skew-x-[-18deg] before:bg-[linear-gradient(90deg,transparent,color-mix(in_oklch,white_28%,transparent),transparent)] before:transition-transform before:duration-700 before:ease-out hover:-translate-y-0.5 hover:bg-[color-mix(in_oklch,var(--primary)_90%,black)] hover:shadow-[inset_0_1px_0_color-mix(in_oklch,white_28%,transparent),0_18px_34px_-15px_color-mix(in_oklch,var(--primary)_88%,transparent)] hover:before:translate-x-[130%]",
+          "bg-primary text-primary-foreground shadow-[inset_0_1px_0_color-mix(in_oklch,white_22%,transparent),0_14px_28px_-15px_color-mix(in_oklch,var(--primary)_85%,transparent)] hover:-translate-y-0.5 hover:bg-[color-mix(in_oklch,var(--primary)_90%,black)] hover:shadow-[inset_0_1px_0_color-mix(in_oklch,white_28%,transparent),0_18px_34px_-15px_color-mix(in_oklch,var(--primary)_88%,transparent)]",
         outline:
           "border-border/80 bg-card/75 text-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_2px_6px_-2px_rgba(0,0,0,0.06)] backdrop-blur-md hover:-translate-y-0.5 hover:border-primary/45 hover:bg-card hover:shadow-[0_16px_30px_-22px_color-mix(in_oklch,var(--primary)_75%,transparent)] aria-expanded:border-primary/45 aria-expanded:bg-card dark:border-input dark:bg-card/40 dark:hover:bg-card/75",
         secondary:
